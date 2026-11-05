@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Explore the Markotee Entertainment gallery featuring live moments from weddings, corporate functions, roadshows, and celebrations in Kericho and across Kenya.">
+  <title>Gallery & Moments | Markotee Entertainment</title>
+
+  <!-- Google Fonts: Playfair Display + Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="gallery.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+
+  <!-- HEADER & NAVIGATION -->
+  <header class="site-header" id="top">
+    <nav class="navbar container" aria-label="Main navigation">
+      <div class="logo">
+        <a href="index.html">
+          <img src="/images/WhatsApp%20Image%202026-09-29%20at%2003.18.27%20(1).jpeg" alt="Markotee Entertainment Logo">
+        </a>
+      </div>
+
+      <button class="menu-toggle" aria-label="Open navigation menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+
+      <div class="nav-links">
+        <a class="nav-link" href="index.html">Home</a>
+        <a class="nav-link" href="about.html">About Us</a>
+        <a class="nav-link" href="services.html">Services</a>
+        <a class="nav-link" href="school-of-impact.html">School of Impact</a>
+        <a class="nav-link active" href="gallery.html">Gallery</a>
+        <a class="nav-link" href="index.html#contact">Contact</a>
+        <a class="nav-cta" href="index.html#contact">Book Your Event ↗</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <!-- GALLERY HERO SECTION -->
+    <section class="gallery-hero">
+      <div class="hero-content container">
+        <p class="gallery-label">A GLIMPSE OF THE EXPERIENCE</p>
+        <h1>Moments in the <em>Spotlight</em></h1>
+        <p class="hero-subtext">
+          Explore highlights and unforgettable atmospheres from our recent weddings, corporate gatherings, roadshows, and celebrations.
+        </p>
+      </div>
+    </section>
+
+    <!-- GALLERY SECTION -->
+    <section class="section gallery-section">
+      <div class="container">
+        
+        <!-- Filter Tabs -->
+        <div class="gallery-filters">
+          <button class="filter-btn active" data-filter="all">All Moments</button>
+          <button class="filter-btn" data-filter="wedding">Weddings</button>
+          <button class="filter-btn" data-filter="corporate">Corporate</button>
+          <button class="filter-btn" data-filter="celebration">Celebrations</button>
+          <button class="filter-btn" data-filter="performance">Performances & Roadshows</button>
+        </div>
+
+        <!-- Gallery Grid -->
+        <div class="gallery-grid">
+          
+          <div class="gallery-item" data-category="wedding">
+            <img src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1000&q=85" alt="Elegant wedding reception hosting">
+            <div class="gallery-overlay">
+              <span class="gallery-tag">Wedding</span>
+              <h3>Graceful Reception Coordination</h3>
+            </div>
+          </div>
+
+          <div class="gallery-item" data-category="corporate">
+            <img src="https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=1000&q=85" alt="Corporate gala and conference">
+            <div class="gallery-overlay">
+              <span class="gallery-tag">Corporate</span>
+              <h3>Professional Business Summit</h3>
+            </div>
+          </div>
+
+          <div class="gallery-item" data-category="celebration">
+            <img src="https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=1000&q=85" alt="Vibrant birthday celebration">
+            <div class="gallery-overlay">
+              <span class="gallery-tag">Celebration</span>
+              <h3>Milestone Birthday Party</h3>
+            </div>
+          </div>
+
+          <div class="gallery-item" data-category="performance">
+            <img src="https://images.unsplash.com/photo-1547153760-18fc86324498?auto=format&fit=crop&w=1000&q=85" alt="Professional dancers on stage">
+            <div class="gallery-overlay">
+              <span class="gallery-tag">Performance</span>
+              <h3>High-Energy Dance Showcase</h3>
+            </div>
+          </div>
+
+          <div class="gallery-item" data-category="corporate">
+            <img src="https://images.unsplash.com/photo-1505236858219-8359eb29e329?auto=format&fit=crop&w=1000&q=85" alt="Live event stage hosting">
+            <div class="gallery-overlay">
+              <span class="gallery-tag">Corporate</span>
+              <h3>Product Launch Activation</h3>
+            </div>
+          </div>
+
+          <div class="gallery-item" data-category="performance">
+            <img src="https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?auto=format&fit=crop&w=1000&q=85" alt="Roadshow and brand promotion">
+            <div class="gallery-overlay">
+              <span class="gallery-tag">Roadshow</span>
+              <h3>Brand Engagement & Promo</h3>
+            </div>
+          </div>
+
+          <div class="gallery-item" data-category="wedding">
+            <img src="https://images.unsplash.com/photo-1511578314322-379afb476865?auto=format&fit=crop&w=1000&q=85" alt="Wedding guests connecting">
+            <div class="gallery-overlay">
+              <span class="gallery-tag">Wedding</span>
+              <h3>Joyful Guest Interactions</h3>
+            </div>
+          </div>
+
+          <div class="gallery-item" data-category="celebration">
+            <img src="https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?auto=format&fit=crop&w=1000&q=85" alt="PA sound setup and event lighting">
+            <div class="gallery-overlay">
+              <span class="gallery-tag">Production</span>
+              <h3>Quality Sound & Stage Setup</h3>
+            </div>
+          </div>
+
+          <div class="gallery-item" data-category="corporate">
+            <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1000&q=85" alt="Team building session">
+            <div class="gallery-overlay">
+              <span class="gallery-tag">Team Building</span>
+              <h3>Corporate Team Workshop</h3>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- CALL TO ACTION -->
+    <section class="gallery-cta">
+      <div class="container cta-content">
+        <h2>Ready to Create Your Own <em>Golden Moments?</em></h2>
+        <p>Let's make your next event a masterpiece.</p>
+        <a href="index.html#contact" class="button-gold">Book Your Event ↗</a>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container footer-top">
+      <a class="brand" href="index.html">
+        <span class="brand-name">MC <span>MARKOTEE</span></span>
+        <small>MASTER OF CEREMONIES</small>
+      </a>
+
+      <p>Professional hosting. Unforgettable moments.</p>
+      <a class="back-top" href="#top">BACK TO TOP ↑</a>
+    </div>
+
+    <div class="container footer-bottom">
+      <span>© <span id="year">2026</span> Markotee Entertainment. All rights reserved.</span>
+      <span>Made for moments that matter.</span>
+    </div>
+  </footer>
+
+  <!-- Simple Filtering Script -->
+  <script>
+   document.addEventListener('DOMContentLoaded', () => {
+  // 1. DYNAMIC FOOTER YEAR
+  const yearSpan = document.getElementById('year');
+  if (yearSpan) {
+    yearSpan.textContent = new Date().getFullYear();
+  }
+
+  // 2. MOBILE HAMBURGER MENU TOGGLE
+  const menuToggle = document.querySelector('.menu-toggle');
+  const navLinks = document.querySelector('.nav-links');
+
+  if (menuToggle && navLinks) {
+    // Toggle menu open/close on button tap
+    menuToggle.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const isActive = navLinks.classList.toggle('active');
+      menuToggle.setAttribute('aria-expanded', isActive);
+      menuToggle.classList.toggle('is-open', isActive);
+    });
+
+    // Close menu when tapping any link inside it
+    navLinks.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        navLinks.classList.remove('active');
+        menuToggle.setAttribute('aria-expanded', 'false');
+        menuToggle.classList.remove('is-open');
+      });
+    });
+
+    // Close menu when tapping outside of it
+    document.addEventListener('click', (e) => {
+      if (!navLinks.contains(e.target) && !menuToggle.contains(e.target)) {
+        navLinks.classList.remove('active');
+        menuToggle.setAttribute('aria-expanded', 'false');
+        menuToggle.classList.remove('is-open');
+      }
+    });
+  }
+
+  // 3. BOOKING FORM SIMULATION / SUBMISSION (If present on page)
+  const bookingForm = document.getElementById('bookingForm');
+  const formFeedback = document.getElementById('formFeedback');
+
+  if (bookingForm) {
+    bookingForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      
+      const submitBtn = bookingForm.querySelector('.submit-button');
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Sending Inquiry...';
+      }
+
+      setTimeout(() => {
+        if (formFeedback) {
+          formFeedback.style.color = '#d4af37';
+          formFeedback.textContent = 'Thank you! Your booking inquiry has been sent successfully. We will get back to you shortly.';
+        }
+        bookingForm.reset();
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.textContent = 'Send Booking Enquiry ↗';
+        }
+      }, 1200);
+    });
+  }
+});
+  </script>
+</body>
+</html>
