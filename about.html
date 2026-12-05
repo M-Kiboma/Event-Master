@@ -1,6 +1,6 @@
 
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -10,28 +10,933 @@
   <!-- Google Fonts: Playfair Display + Plus Jakarta Sans -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="about.css">
-  <script src="script.js" defer></script>
+  <style>
+    :root {
+      --bg-obsidian: #09090B;
+      --bg-charcoal: #121216;
+      --bg-card: #16161B;
+      --gold: #D4AF37;
+      --gold-light: #F3E5AB;
+      --gold-dark: #AA8A2A;
+      --gold-border: rgba(212, 175, 55, 0.28);
+      --text-primary: #F4F4F5;
+      --text-muted: #A1A1AA;
+      --border-subtle: rgba(255, 255, 255, 0.08);
+      --font-heading: 'Playfair Display', serif;
+      --font-body: 'Plus Jakarta Sans', sans-serif;
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+
+    body {
+      background-color: var(--bg-obsidian);
+      color: var(--text-primary);
+      font-family: var(--font-body);
+      line-height: 1.65;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    h1, h2, h3, h4, h5, h6,
+    .brand-name {
+      font-family: var(--font-heading);
+      letter-spacing: -0.01em;
+      line-height: 1.15;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+      transition: var(--transition);
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 0 clamp(18px, 4vw, 32px);
+    }
+
+    /* ================= HEADER & NAVIGATION ================= */
+    .site-header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      background: rgba(9, 9, 11, 0.85);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border-subtle);
+      transition: var(--transition);
+    }
+
+    .site-header.scrolled {
+      background: rgba(9, 9, 11, 0.96);
+      border-bottom-color: var(--gold-border);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    }
+
+    .navbar {
+      height: 82px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .logo a {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo img {
+      height: 48px;
+      width: 48px;
+      object-fit: cover;
+      border-radius: 50%;
+      border: 1.5px solid var(--gold);
+      box-shadow: 0 0 18px rgba(212, 175, 55, 0.2);
+      flex-shrink: 0;
+    }
+
+    .logo-text {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .logo-text strong {
+      font-family: var(--font-heading);
+      font-size: 1.12rem;
+      letter-spacing: 0.04em;
+      color: #fff;
+    }
+
+    .logo-text span {
+      font-size: 0.64rem;
+      text-transform: uppercase;
+      letter-spacing: 0.22em;
+      color: var(--gold);
+      font-weight: 600;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: clamp(14px, 1.8vw, 24px);
+    }
+
+    .nav-link {
+      font-size: 0.86rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      position: relative;
+      white-space: nowrap;
+    }
+
+    .nav-link:hover,
+    .nav-link.active {
+      color: #fff;
+    }
+
+    .nav-link.active::after {
+      content: '';
+      position: absolute;
+      bottom: -6px;
+      left: 0;
+      width: 100%;
+      height: 2px;
+      background: var(--gold);
+      border-radius: 2px;
+    }
+
+    .nav-cta {
+      padding: 10px 20px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--gold-light), var(--gold));
+      color: var(--bg-obsidian);
+      font-weight: 700;
+      font-size: 0.84rem;
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+      box-shadow: 0 8px 20px rgba(212, 175, 55, 0.2);
+    }
+
+    .nav-cta:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 26px rgba(212, 175, 55, 0.35);
+    }
+
+    .menu-toggle {
+      display: none;
+      flex-direction: column;
+      justify-content: center;
+      gap: 5px;
+      background: transparent;
+      border: 1px solid var(--border-subtle);
+      padding: 10px;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+
+    .menu-toggle span {
+      width: 22px;
+      height: 2px;
+      background: var(--gold);
+      border-radius: 2px;
+      transition: var(--transition);
+    }
+
+    .menu-toggle.active span:nth-child(1) {
+      transform: translateY(7px) rotate(45deg);
+    }
+    .menu-toggle.active span:nth-child(2) {
+      opacity: 0;
+    }
+    .menu-toggle.active span:nth-child(3) {
+      transform: translateY(-7px) rotate(-45deg);
+    }
+
+    /* ================= BUTTONS ================= */
+    .button-gold {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 15px 32px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--gold-light) 0%, var(--gold) 50%, var(--gold-dark) 100%);
+      color: var(--bg-obsidian);
+      font-weight: 700;
+      font-size: 0.94rem;
+      cursor: pointer;
+      border: none;
+      box-shadow: 0 10px 28px rgba(212, 175, 55, 0.22);
+      transition: var(--transition);
+    }
+
+    .button-gold:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 16px 36px rgba(212, 175, 55, 0.35);
+    }
+
+    .button-outline {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 15px 30px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: #fff;
+      font-weight: 600;
+      font-size: 0.94rem;
+      transition: var(--transition);
+    }
+
+    .button-outline:hover {
+      border-color: var(--gold);
+      color: var(--gold-light);
+      background: rgba(212, 175, 55, 0.08);
+    }
+
+    /* ================= ABOUT HERO SECTION ================= */
+    .about-hero {
+      position: relative;
+      padding: 165px 0 95px;
+      background:
+        radial-gradient(circle at 50% 15%, rgba(212, 175, 55, 0.16), transparent 60%),
+        linear-gradient(180deg, rgba(9, 9, 11, 0.72) 0%, rgba(9, 9, 11, 1) 100%),
+        url('https://images.unsplash.com/photo-1505373877841-8d25f7d46678?auto=format&fit=crop&w=1800&q=85') center/cover no-repeat;
+      text-align: center;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .about-hero .hero-content {
+      max-width: 840px;
+      margin: 0 auto;
+    }
+
+    .about-label,
+    .section-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 16px;
+    }
+
+    .about-hero h1 {
+      font-size: clamp(2.4rem, 5vw, 4.2rem);
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 22px;
+    }
+
+    .about-hero h1 em,
+    .section h2 em,
+    .about-cta h2 em {
+      font-style: italic;
+      font-weight: 500;
+      background: linear-gradient(135deg, var(--gold-light), var(--gold));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-subtext {
+      font-size: clamp(1.02rem, 1.5vw, 1.2rem);
+      color: var(--text-muted);
+      max-width: 700px;
+      margin: 0 auto 28px;
+      line-height: 1.75;
+    }
+
+    .location-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 18px;
+      border-radius: 999px;
+      background: rgba(18, 18, 22, 0.9);
+      border: 1px solid var(--gold-border);
+      font-size: 0.82rem;
+      color: var(--gold-light);
+      font-weight: 600;
+    }
+
+    /* ================= SHARED SECTION ================= */
+    .section {
+      padding: clamp(72px, 9vw, 108px) 0;
+    }
+
+    .section h2 {
+      font-size: clamp(1.95rem, 3.8vw, 3rem);
+      color: #fff;
+      margin-bottom: 18px;
+    }
+
+    .muted {
+      color: var(--text-muted);
+      font-size: 1rem;
+    }
+
+    /* ================= MAIN ABOUT SECTION ================= */
+    .about-main-section {
+      background: var(--bg-obsidian);
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: clamp(36px, 5vw, 64px);
+      align-items: center;
+    }
+
+    .about-image-wrapper {
+      position: relative;
+      max-width: 520px;
+      margin: 0 auto;
+      width: 100%;
+    }
+
+    .about-image-wrapper img {
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      object-fit: cover;
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--gold-border);
+      position: relative;
+      z-index: 2;
+      box-shadow: 0 25px 55px rgba(0, 0, 0, 0.65);
+    }
+
+    .about-image-wrapper::after {
+      content: '';
+      position: absolute;
+      inset: 14px -14px -14px 14px;
+      border: 1.5px solid var(--gold-border);
+      border-radius: var(--radius-lg);
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .stage-badge {
+      position: absolute;
+      bottom: 20px;
+      left: 20px;
+      right: 20px;
+      z-index: 3;
+      background: rgba(9, 9, 11, 0.9);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--gold-border);
+      border-radius: var(--radius-md);
+      padding: 15px 18px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .stage-badge-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: rgba(212, 175, 55, 0.16);
+      color: var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      flex-shrink: 0;
+    }
+
+    .stage-badge strong {
+      display: block;
+      font-size: 0.94rem;
+      color: #fff;
+    }
+
+    .stage-badge small {
+      color: var(--gold-light);
+      font-size: 0.8rem;
+    }
+
+    .about-text-content p {
+      margin-bottom: 18px;
+    }
+
+    .mc-quote-inline {
+      margin: 26px 0;
+      padding: 18px 22px;
+      border-left: 3px solid var(--gold);
+      background: var(--bg-charcoal);
+      border-radius: 0 var(--radius-md) var(--radius-md) 0;
+      font-family: var(--font-heading);
+      font-style: italic;
+      font-size: 1.15rem;
+      color: var(--gold-light);
+    }
+
+    /* ================= ECOSYSTEM / WHAT WE BRING ================= */
+    .ecosystem-section {
+      padding: clamp(64px, 8vw, 92px) 0;
+      background: var(--bg-charcoal);
+      border-top: 1px solid var(--border-subtle);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .ecosystem-tags {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 32px;
+    }
+
+    .eco-pill {
+      padding: 11px 20px;
+      border-radius: 999px;
+      background: var(--bg-obsidian);
+      border: 1px solid var(--border-subtle);
+      color: #fff;
+      font-size: 0.88rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: var(--transition);
+    }
+
+    .eco-pill span {
+      color: var(--gold);
+    }
+
+    .eco-pill:hover {
+      border-color: var(--gold);
+      transform: translateY(-2px);
+    }
+
+    /* ================= MISSION, VISION & PURPOSE ================= */
+    .vision-mission-section {
+      background: var(--bg-obsidian);
+    }
+
+    .vm-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 26px;
+    }
+
+    .vm-card {
+      background: var(--bg-charcoal);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 36px 30px;
+      position: relative;
+      transition: var(--transition);
+    }
+
+    .vm-card:hover {
+      border-color: var(--gold);
+      transform: translateY(-6px);
+      box-shadow: 0 22px 45px rgba(0, 0, 0, 0.5);
+    }
+
+    .vm-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: rgba(212, 175, 55, 0.14);
+      border: 1px solid var(--gold-border);
+      color: var(--gold);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      margin-bottom: 20px;
+    }
+
+    .vm-card .section-kicker {
+      display: block;
+      margin-bottom: 8px;
+    }
+
+    .vm-card h3 {
+      font-size: 1.65rem;
+      color: #fff;
+      margin-bottom: 14px;
+    }
+
+    .vm-card p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      line-height: 1.7;
+    }
+
+    /* ================= HOW WE RUN YOUR STAGE (MC PROCESS) ================= */
+    .process-section {
+      padding: clamp(68px, 8vw, 98px) 0;
+      background: var(--bg-charcoal);
+      border-top: 1px solid var(--border-subtle);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .process-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 22px;
+      margin-top: 46px;
+    }
+
+    .process-step {
+      background: var(--bg-obsidian);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 28px 24px;
+      transition: var(--transition);
+    }
+
+    .process-step:hover {
+      border-color: var(--gold-border);
+      transform: translateY(-4px);
+    }
+
+    .step-num {
+      font-family: var(--font-heading);
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--gold);
+      margin-bottom: 14px;
+      display: block;
+    }
+
+    .process-step h3 {
+      font-size: 1.25rem;
+      color: #fff;
+      margin-bottom: 10px;
+    }
+
+    .process-step p {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    /* ================= MEET THE TEAM SECTION ================= */
+    .team-section {
+      background-color: var(--bg-obsidian);
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+    }
+
+    .feature-box {
+      background: var(--bg-charcoal);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      text-align: center;
+      padding: 42px 26px;
+      transition: var(--transition);
+    }
+
+    .feature-box:hover {
+      border-color: var(--gold);
+      transform: translateY(-6px);
+      box-shadow: 0 22px 48px rgba(0, 0, 0, 0.55);
+    }
+
+    .team-avatar {
+      width: 136px;
+      height: 136px;
+      margin: 0 auto 22px auto;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 2.5px solid var(--gold);
+      box-shadow: 0 0 25px rgba(212, 175, 55, 0.2);
+    }
+
+    .team-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .feature-number {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.22em;
+      color: var(--gold);
+    }
+
+    .feature-box h3 {
+      font-size: 1.55rem;
+      color: #fff;
+      margin: 8px 0 12px;
+    }
+
+    /* ================= CALL TO ACTION ================= */
+    .about-cta {
+      padding: clamp(72px, 9vw, 105px) 0;
+      background:
+        radial-gradient(circle at center, rgba(212, 175, 55, 0.16), transparent 65%),
+        var(--bg-charcoal);
+      border-top: 1px solid var(--border-subtle);
+      text-align: center;
+    }
+
+    .cta-content {
+      max-width: 720px;
+    }
+
+    .cta-content h2 {
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      color: #fff;
+      margin-bottom: 16px;
+    }
+
+    .cta-content p {
+      color: var(--text-muted);
+      font-size: 1.05rem;
+      margin-bottom: 30px;
+    }
+
+    .cta-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 14px;
+    }
+
+    /* ================= FOOTER ================= */
+    .site-footer {
+      background: var(--bg-obsidian);
+      border-top: 1px solid var(--border-subtle);
+      padding: 54px 0 36px;
+    }
+
+    .footer-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 24px;
+      padding-bottom: 34px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .brand {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .brand-name {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .brand-name span {
+      color: var(--gold);
+    }
+
+    .brand small {
+      font-family: var(--font-body);
+      font-size: 0.65rem;
+      letter-spacing: 0.24em;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    .footer-center {
+      text-align: center;
+    }
+
+    .footer-center p {
+      color: var(--text-muted);
+      font-size: 0.92rem;
+      margin-bottom: 14px;
+    }
+
+    .footer-socials {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .social-link {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: var(--bg-charcoal);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-primary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: var(--transition);
+    }
+
+    .social-link:hover {
+      border-color: var(--gold);
+      color: var(--bg-obsidian);
+      background: var(--gold);
+      transform: translateY(-3px);
+    }
+
+    .social-link svg {
+      width: 17px;
+      height: 17px;
+      fill: currentColor;
+    }
+
+    .back-top {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: 999px;
+      border: 1px solid var(--gold-border);
+      background: rgba(212, 175, 55, 0.08);
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      color: var(--gold);
+      cursor: pointer;
+    }
+
+    .back-top:hover {
+      background: var(--gold);
+      color: var(--bg-obsidian);
+      transform: translateY(-2px);
+    }
+
+    .footer-bottom {
+      padding-top: 24px;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    /* ================= FLOATING ACTION BUTTONS ================= */
+    .floating-actions {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      z-index: 990;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .float-btn {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.45);
+      cursor: pointer;
+      border: none;
+      transition: var(--transition);
+    }
+
+    .float-whatsapp {
+      background: #25D366;
+      color: #09090B;
+    }
+
+    .float-whatsapp:hover {
+      transform: scale(1.08);
+    }
+
+    .float-top {
+      background: var(--bg-charcoal);
+      color: var(--gold);
+      border: 1px solid var(--gold-border);
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(10px);
+    }
+
+    .float-top.visible {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+
+    .float-top:hover {
+      background: var(--gold);
+      color: var(--bg-obsidian);
+    }
+
+    /* ================= RESPONSIVE ================= */
+    @media (max-width: 1024px) {
+      .about-grid {
+        grid-template-columns: 1fr;
+        gap: 44px;
+      }
+
+      .vm-grid,
+      .features-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .process-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 768px) {
+      .menu-toggle {
+        display: flex;
+      }
+
+      .nav-links {
+        position: fixed;
+        top: 82px;
+        left: 0;
+        right: 0;
+        background: rgba(18, 18, 22, 0.98);
+        backdrop-filter: blur(16px);
+        border-bottom: 1px solid var(--gold-border);
+        flex-direction: column;
+        padding: 28px 24px 34px;
+        gap: 18px;
+        transform: translateY(-130%);
+        opacity: 0;
+        pointer-events: none;
+        transition: var(--transition);
+      }
+
+      .nav-links.open {
+        transform: translateY(0);
+        opacity: 1;
+        pointer-events: auto;
+      }
+
+      .nav-cta {
+        width: 100%;
+        text-align: center;
+        padding: 13px 20px;
+      }
+
+      .vm-grid,
+      .features-grid,
+      .process-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .about-image-wrapper::after {
+        display: none;
+      }
+
+      .footer-top,
+      .footer-bottom {
+        flex-direction: column;
+        text-align: center;
+      }
+    }
+  </style>
 </head>
-<body>
+<body id="top">
 
   <!-- HEADER & NAVIGATION -->
-  <header class="site-header" id="top">
+  <header class="site-header">
     <nav class="navbar container" aria-label="Main navigation">
       <div class="logo">
         <a href="index.html">
-          <img src="/images/WhatsApp Image 2026-09-29 at 03.18.27 (1).jpeg" alt="Markotee Entertainment Logo">
+          <img
+            src="/images/WhatsApp Image 2026-09-29 at 03.18.27 (1).jpeg"
+            onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1516280440614-37939bbacd81?auto=format&fit=crop&w=200&q=80';"
+            alt="Markotee Entertainment Logo"
+          >
+          <div class="logo-text">
+            <strong>MARKOTEE</strong>
+            <span>Entertainment</span>
+          </div>
         </a>
       </div>
 
-      <button class="menu-toggle" aria-label="Open navigation menu" aria-expanded="false">
+      <button class="menu-toggle" id="menuToggle" aria-label="Open navigation menu" aria-expanded="false">
         <span></span><span></span><span></span>
       </button>
 
-      <div class="nav-links">
-        <a class="nav-link" href="index.html">Home</a>
+      <div class="nav-links" id="navLinks">
+        <a class="nav-link" href="site.html">Home</a>
         <a class="nav-link active" href="about.html">About Us</a>
         <a class="nav-link" href="services.html">Services</a>
         <a class="nav-link" href="school.html">School of Impact</a>
@@ -46,11 +951,14 @@
     <!-- ABOUT HERO SECTION -->
     <section class="about-hero">
       <div class="hero-content container">
-        <p class="about-label">OUR STORY & PASSION</p>
+        <p class="about-label">OUR STORY &amp; PASSION</p>
         <h1>About <em>Markotee Entertainment</em></h1>
         <p class="hero-subtext">
-          Markotee Entertainment is an event and entertainment company based in Kericho, Kenya, dedicated to creating memorable experiences through professional event hosting, entertainment, and event support services.
+          Born in the heart of Kericho and trusted on stages across Kenya—Markotee Entertainment transforms ordinary programmes into electric, seamless, and unforgettable live experiences.
         </p>
+        <div class="location-pill">
+          <span>✦</span> Based in Kericho, Kenya · Hosting Nationwide
+        </div>
       </div>
     </section>
 
@@ -58,29 +966,63 @@
     <section class="section about-main-section">
       <div class="container about-grid">
         <div class="about-image-wrapper">
-          <img src="/images/about.jpeg.jpg"
-               alt="Master of ceremonies hosting an event for Markotee Entertainment">
+          <img
+            src="/images/about.jpeg.jpg"
+            onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1475721027785-f74eccf877e2?auto=format&fit=crop&w=900&q=85';"
+            alt="Master of ceremonies hosting an event for Markotee Entertainment"
+          >
+          <div class="stage-badge">
+            <div class="stage-badge-icon">🎤</div>
+            <div>
+              <strong>Commanding Presence. Warm Delivery.</strong>
+              <small>Bilingual English &amp; Swahili Event Hosting</small>
+            </div>
+          </div>
         </div>
 
         <div class="about-text-content">
           <p class="section-kicker">WHO WE ARE</p>
-          <h2>Making Every Moment <em>Count.</em></h2>
+          <h2>More Than a Voice on the Mic.<br><em>We Set the Pulse of Your Event.</em></h2>
 
           <p class="muted">
-            Welcome to Markotee Entertainment, where passion, professionalism, and creative hosting come together to turn your celebrations into lasting memories.
+            Welcome to <strong>Markotee Entertainment</strong>, where stage charisma, meticulous preparation, and authentic human connection come together to turn your celebrations into lasting memories.
           </p>
+
+          <blockquote class="mc-quote-inline">
+            “A great Master of Ceremonies doesn’t just read a programme—we read the room, protect your timeline, and make every guest feel like part of the story.”
+          </blockquote>
           
           <p class="muted">
-            From weddings and corporate functions to cultural festivals, product launches, roadshows, and special celebrations, we offer a comprehensive range of event services including professional MC hosting, team building, PA system hire, professional dancers, photography, and videography.
+            From elegant weddings and high-stakes corporate functions to cultural festivals, product launches, and energetic roadshows, we deliver a complete entertainment ecosystem—combining professional MC hosting, team building, crisp PA system hire, choreographed dancers, photography, and videography.
           </p>
 
           <p class="muted">
-            Whether you are planning an intimate celebration or a grand corporate gathering, we work closely with you to understand your vision, engage your guests, and keep your programme flowing smoothly from start to finish.
+            Whether you are hosting an intimate family milestone or a thousand-guest corporate gala, we partner closely with you and your vendors so your event flows effortlessly from the opening welcome to the final applause.
           </p>
 
-          <a href="index.html#contact" class="button-gold" style="margin-top: 15px;">
-            Book Your Event ↗
-          </a>
+          <div style="display: flex; flex-wrap: wrap; gap: 14px; margin-top: 24px;">
+            <a href="index.html#contact" class="button-gold">Book Your Event ↗</a>
+            <a href="services.html" class="button-outline">Explore All Services</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 360 EVENT ECOSYSTEM STRIP -->
+    <section class="ecosystem-section">
+      <div class="container" style="text-align: center; max-width: 920px;">
+        <p class="section-kicker">COMPLETE EVENT SUPPORT</p>
+        <h2>Everything Under One <em>Creative Roof</em></h2>
+        <p class="muted">Beyond flagship MC hosting, Markotee Entertainment provides end-to-end stage and production support.</p>
+
+        <div class="ecosystem-tags">
+          <div class="eco-pill"><span>✦</span> Professional MC Hosting</div>
+          <div class="eco-pill"><span>✦</span> Corporate Team Building</div>
+          <div class="eco-pill"><span>✦</span> PA System &amp; Sound Hire</div>
+          <div class="eco-pill"><span>✦</span> Professional Dancers</div>
+          <div class="eco-pill"><span>✦</span> Photography &amp; Videography</div>
+          <div class="eco-pill"><span>✦</span> Roadshows &amp; Product Launches</div>
+          <div class="eco-pill"><span>✦</span> Cultural Festivals &amp; Galas</div>
         </div>
       </div>
     </section>
@@ -111,57 +1053,105 @@
           <span class="section-kicker">SPOTLIGHT ON YOU</span>
           <h3>Why Choose Us?</h3>
           <p>
-            We believe every occasion deserves attention, creativity, and a personal touch. We are committed to professional service, reliable event support, and creating moments that you and your guests will cherish for a lifetime.
+            We believe every occasion deserves attention, poise, and a personal touch. We bring punctual preparation, zero-cringe humor, reliable technical crew, and moments your guests will talk about for years.
           </p>
         </div>
       </div>
     </section>
 
-    <!-- MEET THE TEAM SECTION -->
-    <section class="section team-section" style="background-color: var(--bg-card);">
+    <!-- HOW WE RUN YOUR STAGE (MC PROCESS) -->
+    <section class="process-section">
       <div class="container">
-        <div class="section-heading" style="text-align: center; margin-bottom: 50px;">
+        <div style="text-align: center; max-width: 680px; margin: 0 auto;">
+          <p class="section-kicker">THE MARKOTEE PLAYBOOK</p>
+          <h2>How We Bring Your <em>Stage to Life</em></h2>
+        </div>
+
+        <div class="process-grid">
+          <div class="process-step">
+            <span class="step-num">01</span>
+            <h3>Discovery &amp; Vision</h3>
+            <p>We listen to your event goals, audience culture, and preferred tone—from formal executive protocol to high-energy celebration.</p>
+          </div>
+
+          <div class="process-step">
+            <span class="step-num">02</span>
+            <h3>Run-of-Show Scripting</h3>
+            <p>We structure your programme timeline, verify VIP names and pronunciations, and prepare engaging transitions and icebreakers.</p>
+          </div>
+
+          <div class="process-step">
+            <span class="step-num">03</span>
+            <h3>Vendor &amp; Sound Alignment</h3>
+            <p>Before guests arrive, we sync directly with your DJ, sound engineers, caterers, and planners so every cue hits on time.</p>
+          </div>
+
+          <div class="process-step">
+            <span class="step-num">04</span>
+            <h3>Showtime Command</h3>
+            <p>We take the stage with warmth, agility, and poise—keeping energy high, adapting smoothly to surprises, and closing on a peak.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MEET THE TEAM SECTION -->
+    <section class="section team-section">
+      <div class="container">
+        <div style="text-align: center; max-width: 650px; margin: 0 auto 52px;">
           <p class="section-kicker">THE PEOPLE BEHIND THE MAGIC</p>
           <h2>Meet Our <em>Team</em></h2>
-          <p class="muted" style="max-width: 600px; margin: 10px auto 0 auto;">
-            Our dedicated team of passionate hosts, coordinators, and technical experts work tirelessly behind the scenes and on stage to make your event extraordinary.
+          <p class="muted">
+            Our dedicated crew of charismatic hosts, event coordinators, and technical specialists work tirelessly on stage and behind the scenes to make your occasion extraordinary.
           </p>
         </div>
 
         <div class="features-grid">
           <!-- Team Member 1 -->
-          <div class="feature-box" style="text-align: center; padding: 40px 24px;">
-            <div style="width: 130px; height: 130px; margin: 0 auto 20px auto; border-radius: 50%; overflow: hidden; border: 2px solid var(--gold-primary);">
-              <img src="/images/founder.jpeg.jpg" alt="Lead MC & Event Host" style="width: 100%; height: 100%; object-fit: cover;">
+          <div class="feature-box">
+            <div class="team-avatar">
+              <img
+                src="/images/founder.jpeg.jpg"
+                onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=500&q=85';"
+                alt="Lead MC & Event Host Markotee"
+              >
             </div>
-            <span class="feature-number" style="font-size: 1rem; text-transform: uppercase; letter-spacing: 2px;">FOUNDER & LEAD MC</span>
-            <h3 style="margin: 8px 0;">Markotee</h3>
-            <p class="muted" style="font-size: 0.9rem;">
-              Master of Ceremonies with high energy, charisma, and years of experience steering weddings and corporate stages across Kenya.
+            <span class="feature-number">FOUNDER &amp; LEAD MC</span>
+            <h3>MC Markotee</h3>
+            <p class="muted" style="font-size: 0.92rem;">
+              Master of Ceremonies &amp; founder of School of Impact—bringing magnetic energy, articulate stage presence, and years of experience steering weddings and corporate stages across Kenya.
             </p>
           </div>
 
           <!-- Team Member 2 -->
-          <div class="feature-box" style="text-align: center; padding: 40px 24px;">
-            <div style="width: 130px; height: 130px; margin: 0 auto 20px auto; border-radius: 50%; overflow: hidden; border: 2px solid var(--gold-primary);">
-              <img src="/images/6.jpeg.jpg" alt="Event Coordinator & Logistics" style="width: 100%; height: 100%; object-fit: cover;">
+          <div class="feature-box">
+            <div class="team-avatar">
+              <img
+                src="/images/6.jpeg.jpg"
+                onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1511578314322-379afb476865?auto=format&fit=crop&w=500&q=85';"
+                alt="Event Coordinator & Logistics"
+              >
             </div>
-            <span class="feature-number" style="font-size: 1rem; text-transform: uppercase; letter-spacing: 2px;">EVENT LOGISTICS</span>
-            <h3 style="margin: 8px 0;">Coordination Team</h3>
-            <p class="muted" style="font-size: 0.9rem;">
-              Ensures seamless programme execution, vendor synchronization, and timeline management for stress-free celebrations.
+            <span class="feature-number">EVENT LOGISTICS</span>
+            <h3>Coordination Team</h3>
+            <p class="muted" style="font-size: 0.92rem;">
+              Dedicated floor managers ensuring seamless programme execution, vendor synchronization, protocol flow, and timeline discipline for stress-free celebrations.
             </p>
           </div>
 
           <!-- Team Member 3 -->
-          <div class="feature-box" style="text-align: center; padding: 40px 24px;">
-            <div style="width: 130px; height: 130px; margin: 0 auto 20px auto; border-radius: 50%; overflow: hidden; border: 2px solid var(--gold-primary);">
-              <img src="/images/vediography.jpeg.jpg" alt="Sound & Media Crew" style="width: 100%; height: 100%; object-fit: cover;">
+          <div class="feature-box">
+            <div class="team-avatar">
+              <img
+                src="/images/vediography.jpeg.jpg"
+                onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1516280440614-37939bbacd81?auto=format&fit=crop&w=500&q=85';"
+                alt="Sound & Media Crew"
+              >
             </div>
-            <span class="feature-number" style="font-size: 1rem; text-transform: uppercase; letter-spacing: 2px;">SOUND & ENTERTAINMENT</span>
-            <h3 style="margin: 8px 0;">Media & Crew</h3>
-            <p class="muted" style="font-size: 0.9rem;">
-              Professional sound engineers, dance choreographers, and media specialists delivering crisp audio and captivating visual content.
+            <span class="feature-number">SOUND &amp; ENTERTAINMENT</span>
+            <h3>Media &amp; Production Crew</h3>
+            <p class="muted" style="font-size: 0.92rem;">
+              Skilled PA sound engineers, energetic dance choreographers, and photography/videography specialists delivering crystal-clear audio and captivating visual memories.
             </p>
           </div>
         </div>
@@ -171,9 +1161,13 @@
     <!-- CALL TO ACTION -->
     <section class="about-cta">
       <div class="container cta-content">
+        <p class="section-kicker">YOUR MOMENT. OUR SPOTLIGHT.</p>
         <h2>Ready to Make Your Event <em>Golden?</em></h2>
-        <p>Let's discuss your upcoming occasion and bring your vision to life.</p>
-        <a href="index.html#contact" class="button-gold">Enquire About Booking ↗</a>
+        <p>Let's discuss your upcoming wedding, corporate function, or celebration and bring your vision to life.</p>
+        <div class="cta-buttons">
+          <a href="index.html#contact" class="button-gold">Enquire About Booking ↗</a>
+          <a href="https://wa.me/254729321978?text=Hello%20MC%20Markotee!%20I%20just%20read%20about%20Markotee%20Entertainment%20and%20would%20love%20to%20inquire%20about%20an%20event." target="_blank" rel="noopener noreferrer" class="button-outline">Chat on WhatsApp ↗</a>
+        </div>
       </div>
     </section>
   </main>
@@ -186,18 +1180,95 @@
         <small>MASTER OF CEREMONIES</small>
       </a>
 
-      <p>Professional hosting. Unforgettable moments.</p>
-      <a class="back-top" href="#top">BACK TO TOP ↑</a>
+      <div class="footer-center">
+        <p>Professional hosting. Unforgettable moments.</p>
+        <div class="footer-socials">
+          <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="Instagram">
+            <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+          </a>
+          <a href="https://tiktok.com" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="TikTok">
+            <svg viewBox="0 0 24 24"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg>
+          </a>
+          <a href="https://youtube.com" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="YouTube">
+            <svg viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+          </a>
+          <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="Facebook">
+            <svg viewBox="0 0 24 24"><path d="M22.675 0h-21.35c-.732 0-1.325.593-1.325 1.325v21.351c0 .731.593 1.324 1.325 1.324h11.495v-9.294h-3.128v-3.622h3.128v-2.671c0-3.1 1.893-4.788 4.659-4.788 1.325 0 2.463.099 2.795.143v3.24l-1.918.001c-1.504 0-1.795.715-1.795 1.763v2.313h3.587l-.467 3.622h-3.12v9.293h6.116c.73 0 1.323-.593 1.323-1.325v-21.35c0-.732-.593-1.325-1.325-1.325z"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <button type="button" class="back-top scroll-top-trigger" aria-label="Scroll back to top">
+        BACK TO TOP ↑
+      </button>
     </div>
 
     <div class="container footer-bottom">
-      <span>© <span id="year">2026</span> Markotee Entertainment. All rights reserved.</span>
+      <span>© <span id="year">2026</span> Markotee Entertainment · Kericho, Kenya. All rights reserved.</span>
       <span>Made for moments that matter.</span>
     </div>
   </footer>
 
+  <!-- FLOATING WHATSAPP & BACK-TO-TOP BUTTONS -->
+  <div class="floating-actions">
+    <button type="button" id="floatingTopBtn" class="float-btn float-top scroll-top-trigger" aria-label="Back to top" title="Back to top">
+      ↑
+    </button>
+    <a href="https://wa.me/254729321978?text=Hello%20MC%20Markotee!%20I%20would%20like%20to%20inquire%20about%20hosting%20an%20event." target="_blank" rel="noopener noreferrer" class="float-btn float-whatsapp" aria-label="Chat on WhatsApp" title="Chat on WhatsApp">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/></svg>
+    </a>
+  </div>
+
   <script>
+    // Dynamic Copyright Year
     document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Header scroll shadow & Floating Back-to-Top visibility
+    const header = document.querySelector('.site-header');
+    const floatingTopBtn = document.getElementById('floatingTopBtn');
+
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 40) {
+        header.classList.add('scrolled');
+      } else {
+        header.classList.remove('scrolled');
+      }
+
+      if (window.scrollY > 450) {
+        floatingTopBtn.classList.add('visible');
+      } else {
+        floatingTopBtn.classList.remove('visible');
+      }
+    });
+
+    // Reliable Back-to-Top Smooth Scroll
+    document.querySelectorAll('.scroll-top-trigger').forEach(trigger => {
+      trigger.addEventListener('click', (e) => {
+        e.preventDefault();
+        window.scrollTo({
+          top: 0,
+          behavior: 'smooth'
+        });
+      });
+    });
+
+    // Mobile Navigation Toggle
+    const menuToggle = document.getElementById('menuToggle');
+    const navLinks = document.getElementById('navLinks');
+
+    menuToggle.addEventListener('click', () => {
+      const isOpen = navLinks.classList.toggle('open');
+      menuToggle.classList.toggle('active', isOpen);
+      menuToggle.setAttribute('aria-expanded', isOpen);
+    });
+
+    navLinks.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        navLinks.classList.remove('open');
+        menuToggle.classList.remove('active');
+        menuToggle.setAttribute('aria-expanded', 'false');
+      });
+    });
   </script>
 </body>
 </html>

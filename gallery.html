@@ -1,35 +1,898 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Explore the Markotee Entertainment gallery featuring live moments from weddings, corporate functions, roadshows, and celebrations in Kericho and across Kenya.">
-  <title>Gallery & Moments | Markotee Entertainment</title>
+  <meta name="description" content="Explore the Markotee Entertainment Digital Gallery — live stage moments, weddings, corporate galas, cultural festivals, team building, and behind-the-scenes production.">
+  <title>Digital Gallery | Markotee Entertainment</title>
 
   <!-- Google Fonts: Playfair Display + Plus Jakarta Sans -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="gallery.css">
-  <script src="script.js" defer></script>
+  <style>
+    :root {
+      --bg-obsidian: #09090B;
+      --bg-charcoal: #121216;
+      --bg-card: #16161B;
+      --gold: #D4AF37;
+      --gold-light: #F3E5AB;
+      --gold-dark: #AA8A2A;
+      --gold-border: rgba(212, 175, 55, 0.28);
+      --text-primary: #F4F4F5;
+      --text-muted: #A1A1AA;
+      --border-subtle: rgba(255, 255, 255, 0.08);
+      --font-heading: 'Playfair Display', serif;
+      --font-body: 'Plus Jakarta Sans', sans-serif;
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+
+    body {
+      background-color: var(--bg-obsidian);
+      color: var(--text-primary);
+      font-family: var(--font-body);
+      line-height: 1.65;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    h1, h2, h3, h4, h5, h6,
+    .brand-name {
+      font-family: var(--font-heading);
+      letter-spacing: -0.01em;
+      line-height: 1.15;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+      transition: var(--transition);
+    }
+
+    button {
+      font-family: var(--font-body);
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1260px;
+      margin: 0 auto;
+      padding: 0 clamp(18px, 4vw, 32px);
+    }
+
+    /* ================= HEADER & NAVIGATION ================= */
+    .site-header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      background: rgba(9, 9, 11, 0.85);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border-subtle);
+      transition: var(--transition);
+    }
+
+    .site-header.scrolled {
+      background: rgba(9, 9, 11, 0.96);
+      border-bottom-color: var(--gold-border);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    }
+
+    .navbar {
+      height: 82px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .logo a {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo img {
+      height: 48px;
+      width: 48px;
+      object-fit: cover;
+      border-radius: 50%;
+      border: 1.5px solid var(--gold);
+      box-shadow: 0 0 18px rgba(212, 175, 55, 0.2);
+      flex-shrink: 0;
+    }
+
+    .logo-text {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .logo-text strong {
+      font-family: var(--font-heading);
+      font-size: 1.12rem;
+      letter-spacing: 0.04em;
+      color: #fff;
+    }
+
+    .logo-text span {
+      font-size: 0.64rem;
+      text-transform: uppercase;
+      letter-spacing: 0.22em;
+      color: var(--gold);
+      font-weight: 600;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: clamp(14px, 1.8vw, 24px);
+    }
+
+    .nav-link {
+      font-size: 0.86rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      position: relative;
+      white-space: nowrap;
+    }
+
+    .nav-link:hover,
+    .nav-link.active {
+      color: #fff;
+    }
+
+    .nav-link.active::after {
+      content: '';
+      position: absolute;
+      bottom: -6px;
+      left: 0;
+      width: 100%;
+      height: 2px;
+      background: var(--gold);
+      border-radius: 2px;
+    }
+
+    .nav-cta {
+      padding: 10px 20px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--gold-light), var(--gold));
+      color: var(--bg-obsidian);
+      font-weight: 700;
+      font-size: 0.84rem;
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+      box-shadow: 0 8px 20px rgba(212, 175, 55, 0.2);
+    }
+
+    .nav-cta:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 26px rgba(212, 175, 55, 0.35);
+    }
+
+    .menu-toggle {
+      display: none;
+      flex-direction: column;
+      justify-content: center;
+      gap: 5px;
+      background: transparent;
+      border: 1px solid var(--border-subtle);
+      padding: 10px;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+
+    .menu-toggle span {
+      width: 22px;
+      height: 2px;
+      background: var(--gold);
+      border-radius: 2px;
+      transition: var(--transition);
+    }
+
+    .menu-toggle.active span:nth-child(1) {
+      transform: translateY(7px) rotate(45deg);
+    }
+    .menu-toggle.active span:nth-child(2) {
+      opacity: 0;
+    }
+    .menu-toggle.active span:nth-child(3) {
+      transform: translateY(-7px) rotate(-45deg);
+    }
+
+    /* ================= GALLERY HERO ================= */
+    .gallery-hero {
+      padding: 150px 0 64px;
+      background:
+        radial-gradient(circle at 50% 10%, rgba(212, 175, 55, 0.16), transparent 60%),
+        linear-gradient(180deg, rgba(9, 9, 11, 0.85) 0%, var(--bg-obsidian) 100%);
+      border-bottom: 1px solid var(--border-subtle);
+      text-align: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 14px;
+    }
+
+    .eyebrow span {
+      display: inline-block;
+      width: 24px;
+      height: 1px;
+      background: var(--gold);
+    }
+
+    .gallery-hero h1 {
+      font-size: clamp(2.3rem, 5vw, 4rem);
+      color: #fff;
+      margin-bottom: 16px;
+    }
+
+    .gallery-hero h1 em {
+      font-style: italic;
+      font-weight: 500;
+      background: linear-gradient(135deg, var(--gold-light), var(--gold));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .gallery-hero p {
+      color: var(--text-muted);
+      max-width: 680px;
+      margin: 0 auto;
+      font-size: 1.02rem;
+    }
+
+    /* ================= EXHIBITION CONTROL BAR ================= */
+    .exhibition-bar {
+      position: sticky;
+      top: 82px;
+      z-index: 900;
+      background: rgba(12, 12, 15, 0.94);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 16px 0;
+    }
+
+    .exhibition-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .filter-group {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .filter-btn {
+      padding: 8px 16px;
+      border-radius: 999px;
+      background: var(--bg-charcoal);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-muted);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .filter-btn:hover {
+      border-color: var(--gold-border);
+      color: #fff;
+    }
+
+    .filter-btn.active {
+      background: linear-gradient(135deg, var(--gold-light), var(--gold));
+      color: var(--bg-obsidian);
+      border-color: transparent;
+      font-weight: 700;
+    }
+
+    .view-options {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .frame-toggle-btn {
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: transparent;
+      border: 1px solid var(--border-subtle);
+      color: var(--text-muted);
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .frame-toggle-btn.active,
+    .frame-toggle-btn:hover {
+      border-color: var(--gold);
+      color: var(--gold-light);
+      background: rgba(212, 175, 55, 0.08);
+    }
+
+    .plate-counter {
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    /* ================= GALLERY EXHIBITION WALL ================= */
+    .gallery-hall {
+      padding: 56px 0 96px;
+      background: var(--bg-obsidian);
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 30px;
+    }
+
+    /* Gallery Frame Card */
+    .art-piece {
+      background: var(--bg-charcoal);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: var(--transition);
+      cursor: pointer;
+    }
+
+    .art-piece:hover {
+      border-color: var(--gold);
+      transform: translateY(-6px);
+      box-shadow: 0 24px 55px rgba(0, 0, 0, 0.65);
+    }
+
+    /* Mat board / frame look */
+    .frame-mat {
+      position: relative;
+      background: #0d0d10;
+      padding: 10px;
+      border: 1px solid rgba(212, 175, 55, 0.22);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    .gallery-grid.full-bleed .frame-mat {
+      padding: 0;
+      border: none;
+    }
+
+    .frame-mat img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      border-radius: 7px;
+      transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .gallery-grid.square-mode .frame-mat img {
+      aspect-ratio: 1 / 1;
+    }
+
+    .gallery-grid.full-bleed .frame-mat img {
+      border-radius: 12px;
+    }
+
+    .art-piece:hover .frame-mat img {
+      transform: scale(1.04);
+    }
+
+    .zoom-badge {
+      position: absolute;
+      top: 18px;
+      right: 18px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(9, 9, 11, 0.85);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--gold-border);
+      color: var(--gold-light);
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      opacity: 0;
+      transform: translateY(-4px);
+      transition: var(--transition);
+    }
+
+    .art-piece:hover .zoom-badge {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Museum / Exhibition Plaque underneath photo */
+    .exhibition-plaque {
+      padding: 16px 6px 4px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .plaque-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    .plaque-plate-no {
+      color: var(--text-muted);
+    }
+
+    .exhibition-plaque h3 {
+      font-size: 1.28rem;
+      color: #fff;
+    }
+
+    .exhibition-plaque p {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      line-height: 1.55;
+    }
+
+    .plaque-footer {
+      margin-top: 8px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      color: var(--gold-light);
+    }
+
+    /* ================= LIGHTBOX EXHIBITION VIEWER ================= */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 2000;
+      background: rgba(5, 5, 7, 0.94);
+      backdrop-filter: blur(18px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+
+    .lightbox.open {
+      display: flex;
+    }
+
+    .lightbox-panel {
+      position: relative;
+      width: 100%;
+      max-width: 1040px;
+      background: var(--bg-charcoal);
+      border: 1px solid var(--gold-border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 1.35fr 0.85fr;
+      box-shadow: 0 30px 90px rgba(0, 0, 0, 0.85);
+    }
+
+    .lightbox-media {
+      background: #060608;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      max-height: 78vh;
+      overflow: hidden;
+    }
+
+    .lightbox-media img {
+      width: 100%;
+      height: 100%;
+      max-height: 78vh;
+      object-fit: cover;
+    }
+
+    .lightbox-info {
+      padding: 32px 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .lightbox-plate {
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 10px;
+      display: block;
+    }
+
+    .lightbox-info h2 {
+      font-size: 1.85rem;
+      color: #fff;
+      margin-bottom: 14px;
+    }
+
+    .lightbox-info p.desc {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      line-height: 1.7;
+      margin-bottom: 20px;
+    }
+
+    .lightbox-specs {
+      border-top: 1px solid var(--border-subtle);
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 14px 0;
+      margin-bottom: 24px;
+      display: grid;
+      gap: 8px;
+      font-size: 0.84rem;
+    }
+
+    .lightbox-specs div {
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .lightbox-specs span {
+      color: var(--text-muted);
+    }
+
+    .lightbox-specs strong {
+      color: #fff;
+    }
+
+    .lightbox-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .lb-btn {
+      padding: 11px 18px;
+      border-radius: 999px;
+      background: var(--bg-obsidian);
+      border: 1px solid var(--border-subtle);
+      color: #fff;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .lb-btn:hover {
+      border-color: var(--gold);
+      color: var(--gold-light);
+    }
+
+    .lb-close {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      z-index: 10;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: rgba(9, 9, 11, 0.85);
+      border: 1px solid var(--gold-border);
+      color: #fff;
+      font-size: 1.15rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: var(--transition);
+    }
+
+    .lb-close:hover {
+      background: var(--gold);
+      color: var(--bg-obsidian);
+    }
+
+    /* ================= FOOTER ================= */
+    .site-footer {
+      background: var(--bg-charcoal);
+      border-top: 1px solid var(--border-subtle);
+      padding: 54px 0 36px;
+    }
+
+    .footer-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 24px;
+      padding-bottom: 34px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .brand {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .brand-name {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .brand-name span {
+      color: var(--gold);
+    }
+
+    .brand small {
+      font-family: var(--font-body);
+      font-size: 0.65rem;
+      letter-spacing: 0.24em;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    .footer-center {
+      text-align: center;
+    }
+
+    .footer-center p {
+      color: var(--text-muted);
+      font-size: 0.92rem;
+      margin-bottom: 14px;
+    }
+
+    .footer-socials {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .social-link {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: var(--bg-obsidian);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-primary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: var(--transition);
+    }
+
+    .social-link:hover {
+      border-color: var(--gold);
+      color: var(--bg-obsidian);
+      background: var(--gold);
+      transform: translateY(-3px);
+    }
+
+    .social-link svg {
+      width: 17px;
+      height: 17px;
+      fill: currentColor;
+    }
+
+    .back-top {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: 999px;
+      border: 1px solid var(--gold-border);
+      background: rgba(212, 175, 55, 0.08);
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      color: var(--gold);
+      cursor: pointer;
+    }
+
+    .back-top:hover {
+      background: var(--gold);
+      color: var(--bg-obsidian);
+      transform: translateY(-2px);
+    }
+
+    .footer-bottom {
+      padding-top: 24px;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    /* ================= FLOATING ACTION BUTTONS ================= */
+    .floating-actions {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      z-index: 990;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .float-btn {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.45);
+      cursor: pointer;
+      border: none;
+      transition: var(--transition);
+    }
+
+    .float-whatsapp {
+      background: #25D366;
+      color: #09090B;
+    }
+
+    .float-whatsapp:hover {
+      transform: scale(1.08);
+    }
+
+    .float-top {
+      background: var(--bg-charcoal);
+      color: var(--gold);
+      border: 1px solid var(--gold-border);
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(10px);
+    }
+
+    .float-top.visible {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+
+    .float-top:hover {
+      background: var(--gold);
+      color: var(--bg-obsidian);
+    }
+
+    /* ================= RESPONSIVE ================= */
+    @media (max-width: 1024px) {
+      .gallery-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .lightbox-panel {
+        grid-template-columns: 1fr;
+        max-height: 92vh;
+        overflow-y: auto;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .menu-toggle {
+        display: flex;
+      }
+
+      .nav-links {
+        position: fixed;
+        top: 82px;
+        left: 0;
+        right: 0;
+        background: rgba(18, 18, 22, 0.98);
+        backdrop-filter: blur(16px);
+        border-bottom: 1px solid var(--gold-border);
+        flex-direction: column;
+        padding: 28px 24px 34px;
+        gap: 18px;
+        transform: translateY(-130%);
+        opacity: 0;
+        pointer-events: none;
+        transition: var(--transition);
+      }
+
+      .nav-links.open {
+        transform: translateY(0);
+        opacity: 1;
+        pointer-events: auto;
+      }
+
+      .nav-cta {
+        width: 100%;
+        text-align: center;
+        padding: 13px 20px;
+      }
+
+      .exhibition-bar {
+        top: 82px;
+      }
+
+      .gallery-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .footer-top,
+      .footer-bottom {
+        flex-direction: column;
+        text-align: center;
+      }
+    }
+  </style>
 </head>
-<body>
+<body id="top">
 
   <!-- HEADER & NAVIGATION -->
-  <header class="site-header" id="top">
+  <header class="site-header">
     <nav class="navbar container" aria-label="Main navigation">
       <div class="logo">
         <a href="index.html">
-          <img src="/images/WhatsApp%20Image%202026-09-29%20at%2003.18.27%20(1).jpeg" alt="Markotee Entertainment Logo">
+          <img
+            src="/images/WhatsApp%20Image%202026-09-29%20at%2003.18.27%20(1).jpeg"
+            onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1516280440614-37939bbacd81?auto=format&fit=crop&w=200&q=80';"
+            alt="Markotee Entertainment Logo"
+          >
+          <div class="logo-text">
+            <strong>MARKOTEE</strong>
+            <span>Digital Gallery</span>
+          </div>
         </a>
       </div>
 
-      <button class="menu-toggle" aria-label="Open navigation menu" aria-expanded="false">
+      <button class="menu-toggle" id="menuToggle" aria-label="Open navigation menu" aria-expanded="false">
         <span></span><span></span><span></span>
       </button>
 
-      <div class="nav-links">
+      <div class="nav-links" id="navLinks">
         <a class="nav-link" href="index.html">Home</a>
         <a class="nav-link" href="about.html">About Us</a>
         <a class="nav-link" href="services.html">Services</a>
@@ -42,118 +905,289 @@
   </header>
 
   <main>
-    <!-- GALLERY HERO SECTION -->
+    <!-- GALLERY HERO -->
     <section class="gallery-hero">
-      <div class="hero-content container">
-        <p class="gallery-label">A GLIMPSE OF THE EXPERIENCE</p>
-        <h1>Moments in the <em>Spotlight</em></h1>
-        <p class="hero-subtext">
-          Explore highlights and unforgettable atmospheres from our recent weddings, corporate gatherings, roadshows, and celebrations.
+      <div class="container">
+        <p class="eyebrow"><span></span> CURATED EXHIBITION ARCHIVE <span></span></p>
+        <h1>The Markotee <em>Digital Gallery</em></h1>
+        <p>
+          Step inside our digital exhibition room—featuring live stage command, royal wedding receptions, corporate galas, cultural showcases, and behind-the-scenes production. Click any framed plate to inspect full details.
         </p>
       </div>
     </section>
 
-    <!-- GALLERY SECTION -->
-    <section class="section gallery-section">
-      <div class="container">
-        
-        <!-- Filter Tabs -->
-        <div class="gallery-filters">
-          <button class="filter-btn active" data-filter="all">All Moments</button>
-          <button class="filter-btn" data-filter="wedding">Weddings</button>
-          <button class="filter-btn" data-filter="corporate">Corporate</button>
-          <button class="filter-btn" data-filter="celebration">Celebrations</button>
-          <button class="filter-btn" data-filter="performance">Performances & Roadshows</button>
+    <!-- STICKY EXHIBITION CONTROLS -->
+    <div class="exhibition-bar">
+      <div class="container exhibition-controls">
+        <div class="filter-group" role="tablist" aria-label="Filter gallery by event category">
+          <button type="button" class="filter-btn active" data-filter="all">All Plates</button>
+          <button type="button" class="filter-btn" data-filter="weddings">Weddings</button>
+          <button type="button" class="filter-btn" data-filter="corporate">Corporate</button>
+          <button type="button" class="filter-btn" data-filter="festivals">Festivals &amp; Shows</button>
+          <button type="button" class="filter-btn" data-filter="production">Sound &amp; Crew</button>
         </div>
 
-        <!-- Gallery Grid -->
-        <div class="gallery-grid">
-          
-          <div class="gallery-item" data-category="wedding">
-            <img src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1000&q=85" alt="Elegant wedding reception hosting">
-            <div class="gallery-overlay">
-              <span class="gallery-tag">Wedding</span>
-              <h3>Graceful Reception Coordination</h3>
-            </div>
-          </div>
-
-          <div class="gallery-item" data-category="corporate">
-            <img src="https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=1000&q=85" alt="Corporate gala and conference">
-            <div class="gallery-overlay">
-              <span class="gallery-tag">Corporate</span>
-              <h3>Professional Business Summit</h3>
-            </div>
-          </div>
-
-          <div class="gallery-item" data-category="celebration">
-            <img src="https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=1000&q=85" alt="Vibrant birthday celebration">
-            <div class="gallery-overlay">
-              <span class="gallery-tag">Celebration</span>
-              <h3>Milestone Birthday Party</h3>
-            </div>
-          </div>
-
-          <div class="gallery-item" data-category="performance">
-            <img src="https://images.unsplash.com/photo-1547153760-18fc86324498?auto=format&fit=crop&w=1000&q=85" alt="Professional dancers on stage">
-            <div class="gallery-overlay">
-              <span class="gallery-tag">Performance</span>
-              <h3>High-Energy Dance Showcase</h3>
-            </div>
-          </div>
-
-          <div class="gallery-item" data-category="corporate">
-            <img src="https://images.unsplash.com/photo-1505236858219-8359eb29e329?auto=format&fit=crop&w=1000&q=85" alt="Live event stage hosting">
-            <div class="gallery-overlay">
-              <span class="gallery-tag">Corporate</span>
-              <h3>Product Launch Activation</h3>
-            </div>
-          </div>
-
-          <div class="gallery-item" data-category="performance">
-            <img src="https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?auto=format&fit=crop&w=1000&q=85" alt="Roadshow and brand promotion">
-            <div class="gallery-overlay">
-              <span class="gallery-tag">Roadshow</span>
-              <h3>Brand Engagement & Promo</h3>
-            </div>
-          </div>
-
-          <div class="gallery-item" data-category="wedding">
-            <img src="https://images.unsplash.com/photo-1511578314322-379afb476865?auto=format&fit=crop&w=1000&q=85" alt="Wedding guests connecting">
-            <div class="gallery-overlay">
-              <span class="gallery-tag">Wedding</span>
-              <h3>Joyful Guest Interactions</h3>
-            </div>
-          </div>
-
-          <div class="gallery-item" data-category="celebration">
-            <img src="https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?auto=format&fit=crop&w=1000&q=85" alt="PA sound setup and event lighting">
-            <div class="gallery-overlay">
-              <span class="gallery-tag">Production</span>
-              <h3>Quality Sound & Stage Setup</h3>
-            </div>
-          </div>
-
-          <div class="gallery-item" data-category="corporate">
-            <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1000&q=85" alt="Team building session">
-            <div class="gallery-overlay">
-              <span class="gallery-tag">Team Building</span>
-              <h3>Corporate Team Workshop</h3>
-            </div>
-          </div>
-
+        <div class="view-options">
+          <span>Frame Style:</span>
+          <button type="button" class="frame-toggle-btn active" id="mattedModeBtn">Matted Frame</button>
+          <button type="button" class="frame-toggle-btn" id="squareModeBtn">Square Plate</button>
+          <button type="button" class="frame-toggle-btn" id="bleedModeBtn">Full Bleed</button>
+          <span class="plate-counter" id="plateCounter">Showing 9 Plates</span>
         </div>
       </div>
-    </section>
+    </div>
 
-    <!-- CALL TO ACTION -->
-    <section class="gallery-cta">
-      <div class="container cta-content">
-        <h2>Ready to Create Your Own <em>Golden Moments?</em></h2>
-        <p>Let's make your next event a masterpiece.</p>
-        <a href="index.html#contact" class="button-gold">Book Your Event ↗</a>
+    <!-- EXHIBITION WALL -->
+    <section class="gallery-hall">
+      <div class="container">
+        <div class="gallery-grid" id="galleryGrid">
+
+          <!-- Plate 01 -->
+          <article class="art-piece" data-category="weddings" data-index="0">
+            <div class="frame-mat">
+              <img
+                src="/images/about.jpeg.jpg"
+                onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=900&q=85';"
+                alt="Grand Wedding Reception Hosting"
+              >
+              <span class="zoom-badge">Inspect Plate ↗</span>
+            </div>
+            <div class="exhibition-plaque">
+              <div class="plaque-meta">
+                <span>WEDDINGS &amp; MILESTONES</span>
+                <span class="plaque-plate-no">PLATE 01</span>
+              </div>
+              <h3>The Grand Reception Toast</h3>
+              <p>Warm, seamless wedding hosting that keeps families smiling and the evening programme right on schedule.</p>
+              <div class="plaque-footer">
+                <span>Kericho &amp; Rift Valley</span>
+                <span>View Full Frame →</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Plate 02 -->
+          <article class="art-piece" data-category="corporate" data-index="1">
+            <div class="frame-mat">
+              <img
+                src="/images/founder.jpeg.jpg"
+                onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1505373877841-8d25f7d46678?auto=format&fit=crop&w=900&q=85';"
+                alt="Corporate Gala & Executive Stage"
+              >
+              <span class="zoom-badge">Inspect Plate ↗</span>
+            </div>
+            <div class="exhibition-plaque">
+              <div class="plaque-meta">
+                <span>CORPORATE &amp; GALAS</span>
+                <span class="plaque-plate-no">PLATE 02</span>
+              </div>
+              <h3>Executive Stage Command</h3>
+              <p>Articulate, composed hosting for product launches, award nights, and leadership summits.</p>
+              <div class="plaque-footer">
+                <span>Corporate Protocol</span>
+                <span>View Full Frame →</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Plate 03 -->
+          <article class="art-piece" data-category="festivals" data-index="2">
+            <div class="frame-mat">
+              <img
+                src="https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?auto=format&fit=crop&w=900&q=85"
+                alt="Live Concert & Festival Crowd"
+              >
+              <span class="zoom-badge">Inspect Plate ↗</span>
+            </div>
+            <div class="exhibition-plaque">
+              <div class="plaque-meta">
+                <span>FESTIVALS &amp; SHOWS</span>
+                <span class="plaque-plate-no">PLATE 03</span>
+              </div>
+              <h3>High-Voltage Crowd Energy</h3>
+              <p>Reading the room and igniting large live audiences across festivals, roadshows, and concert stages.</p>
+              <div class="plaque-footer">
+                <span>Live Stage</span>
+                <span>View Full Frame →</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Plate 04 -->
+          <article class="art-piece" data-category="production" data-index="3">
+            <div class="frame-mat">
+              <img
+                src="/images/vediography.jpeg.jpg"
+                onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?auto=format&fit=crop&w=900&q=85';"
+                alt="Event Photography & Videography Crew"
+              >
+              <span class="zoom-badge">Inspect Plate ↗</span>
+            </div>
+            <div class="exhibition-plaque">
+              <div class="plaque-meta">
+                <span>SOUND &amp; CREW</span>
+                <span class="plaque-plate-no">PLATE 04</span>
+              </div>
+              <h3>Cinematic Lens &amp; Capture</h3>
+              <p>Preserving candid laughter, emotional vows, and key stage highlights with crisp photography and video.</p>
+              <div class="plaque-footer">
+                <span>Media Production</span>
+                <span>View Full Frame →</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Plate 05 -->
+          <article class="art-piece" data-category="corporate" data-index="4">
+            <div class="frame-mat">
+              <img
+                src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=900&q=85"
+                alt="Team Building & Leadership Retreat"
+              >
+              <span class="zoom-badge">Inspect Plate ↗</span>
+            </div>
+            <div class="exhibition-plaque">
+              <div class="plaque-meta">
+                <span>CORPORATE &amp; TEAM BUILDING</span>
+                <span class="plaque-plate-no">PLATE 05</span>
+              </div>
+              <h3>Alignment Through Play</h3>
+              <p>Interactive team-building challenges designed to build trust, communication, and shared momentum.</p>
+              <div class="plaque-footer">
+                <span>School of Impact</span>
+                <span>View Full Frame →</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Plate 06 -->
+          <article class="art-piece" data-category="festivals" data-index="5">
+            <div class="frame-mat">
+              <img
+                src="https://images.unsplash.com/photo-1508700115892-45ecd05ae2ad?auto=format&fit=crop&w=900&q=85"
+                alt="Stage Dancers & Choreographed Performance"
+              >
+              <span class="zoom-badge">Inspect Plate ↗</span>
+            </div>
+            <div class="exhibition-plaque">
+              <div class="plaque-meta">
+                <span>FESTIVALS &amp; SHOWS</span>
+                <span class="plaque-plate-no">PLATE 06</span>
+              </div>
+              <h3>Rhythm &amp; Stage Choreography</h3>
+              <p>Dynamic dance showcases that elevate entrances, cultural celebrations, and spotlight moments.</p>
+              <div class="plaque-footer">
+                <span>Live Entertainment</span>
+                <span>View Full Frame →</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Plate 07 -->
+          <article class="art-piece" data-category="production" data-index="6">
+            <div class="frame-mat">
+              <img
+                src="/images/6.jpeg.jpg"
+                onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=900&q=85';"
+                alt="PA Sound System & Event Coordination"
+              >
+              <span class="zoom-badge">Inspect Plate ↗</span>
+            </div>
+            <div class="exhibition-plaque">
+              <div class="plaque-meta">
+                <span>SOUND &amp; CREW</span>
+                <span class="plaque-plate-no">PLATE 07</span>
+              </div>
+              <h3>Crisp Audio &amp; Floor Control</h3>
+              <p>Balanced PA sound clarity paired with disciplined event coordination from first cue to final wrap.</p>
+              <div class="plaque-footer">
+                <span>PA &amp; Logistics</span>
+                <span>View Full Frame →</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Plate 08 -->
+          <article class="art-piece" data-category="weddings" data-index="7">
+            <div class="frame-mat">
+              <img
+                src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=900&q=85"
+                alt="Candlelit Celebration & Evening Banquet"
+              >
+              <span class="zoom-badge">Inspect Plate ↗</span>
+            </div>
+            <div class="exhibition-plaque">
+              <div class="plaque-meta">
+                <span>WEDDINGS &amp; MILESTONES</span>
+                <span class="plaque-plate-no">PLATE 08</span>
+              </div>
+              <h3>Golden Hour Celebrations</h3>
+              <p>Elegant transitions, heartfelt tributes, and joyful celebration moments crafted for couples and families.</p>
+              <div class="plaque-footer">
+                <span>Signature Hosting</span>
+                <span>View Full Frame →</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Plate 09 -->
+          <article class="art-piece" data-category="festivals" data-index="8">
+            <div class="frame-mat">
+              <img
+                src="https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=900&q=85"
+                alt="Community Forum & Keynote Stage"
+              >
+              <span class="zoom-badge">Inspect Plate ↗</span>
+            </div>
+            <div class="exhibition-plaque">
+              <div class="plaque-meta">
+                <span>FESTIVALS &amp; IMPACT</span>
+                <span class="plaque-plate-no">PLATE 09</span>
+              </div>
+              <h3>Voices That Inspire Change</h3>
+              <p>Engaging forums, youth mentorship stages, and community gatherings built for lasting impact.</p>
+              <div class="plaque-footer">
+                <span>Community &amp; Youth</span>
+                <span>View Full Frame →</span>
+              </div>
+            </div>
+          </article>
+
+        </div>
       </div>
     </section>
   </main>
+
+  <!-- LIGHTBOX MODAL -->
+  <div class="lightbox" id="lightboxModal" role="dialog" aria-modal="true" aria-labelledby="lightboxTitle">
+    <div class="lightbox-panel">
+      <button type="button" class="lb-close" id="lbCloseBtn" aria-label="Close gallery viewer">✕</button>
+
+      <div class="lightbox-media">
+        <img id="lightboxImg" src="" alt="">
+      </div>
+
+      <div class="lightbox-info">
+        <div>
+          <span class="lightbox-plate" id="lightboxPlate">PLATE 01 · WEDDINGS</span>
+          <h2 id="lightboxTitle">Exhibition Title</h2>
+          <p class="desc" id="lightboxDesc">Description goes here.</p>
+
+          <div class="lightbox-specs">
+            <div><span>Curated By</span><strong>Markotee Entertainment</strong></div>
+            <div><span>Region</span><strong id="lightboxRegion">Kericho, Kenya</strong></div>
+            <div><span>Service</span><strong id="lightboxService">MC Hosting &amp; Event Flow</strong></div>
+          </div>
+        </div>
+
+        <div class="lightbox-nav">
+          <button type="button" class="lb-btn" id="lbPrevBtn">← Previous</button>
+          <a href="index.html#contact" class="nav-cta" id="lbBookBtn">Book Similar Vibe ↗</a>
+          <button type="button" class="lb-btn" id="lbNextBtn">Next →</button>
+        </div>
+      </div>
+    </div>
+  </div>
 
   <!-- FOOTER -->
   <footer class="site-footer">
@@ -163,85 +1197,192 @@
         <small>MASTER OF CEREMONIES</small>
       </a>
 
-      <p>Professional hosting. Unforgettable moments.</p>
-      <a class="back-top" href="#top">BACK TO TOP ↑</a>
+      <div class="footer-center">
+        <p>Professional hosting. Unforgettable moments.</p>
+        <div class="footer-socials">
+          <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="Instagram">
+            <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+          </a>
+          <a href="https://tiktok.com" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="TikTok">
+            <svg viewBox="0 0 24 24"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg>
+          </a>
+          <a href="https://youtube.com" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="YouTube">
+            <svg viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+          </a>
+          <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="Facebook">
+            <svg viewBox="0 0 24 24"><path d="M22.675 0h-21.35c-.732 0-1.325.593-1.325 1.325v21.351c0 .731.593 1.324 1.325 1.324h11.495v-9.294h-3.128v-3.622h3.128v-2.671c0-3.1 1.893-4.788 4.659-4.788 1.325 0 2.463.099 2.795.143v3.24l-1.918.001c-1.504 0-1.795.715-1.795 1.763v2.313h3.587l-.467 3.622h-3.12v9.293h6.116c.73 0 1.323-.593 1.323-1.325v-21.35c0-.732-.593-1.325-1.325-1.325z"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <button type="button" class="back-top scroll-top-trigger" aria-label="Scroll back to top">
+        BACK TO TOP ↑
+      </button>
     </div>
 
     <div class="container footer-bottom">
-      <span>© <span id="year">2026</span> Markotee Entertainment. All rights reserved.</span>
+      <span>© <span id="year">2026</span> Markotee Entertainment · Kericho, Kenya. All rights reserved.</span>
       <span>Made for moments that matter.</span>
     </div>
   </footer>
 
-  <!-- Simple Filtering Script -->
+  <!-- FLOATING WHATSAPP & BACK-TO-TOP BUTTONS -->
+  <div class="floating-actions">
+    <button type="button" id="floatingTopBtn" class="float-btn float-top scroll-top-trigger" aria-label="Back to top" title="Back to top">
+      ↑
+    </button>
+    <a href="https://wa.me/254729321978?text=Hello%20MC%20Markotee!%20I%20saw%20your%20Digital%20Gallery%20and%20would%20like%20to%20book%20for%20an%20event." target="_blank" rel="noopener noreferrer" class="float-btn float-whatsapp" aria-label="Chat on WhatsApp" title="Chat on WhatsApp">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/></svg>
+    </a>
+  </div>
+
   <script>
-   document.addEventListener('DOMContentLoaded', () => {
-  // 1. DYNAMIC FOOTER YEAR
-  const yearSpan = document.getElementById('year');
-  if (yearSpan) {
-    yearSpan.textContent = new Date().getFullYear();
-  }
+    // Dynamic Copyright Year
+    document.getElementById('year').textContent = new Date().getFullYear();
 
-  // 2. MOBILE HAMBURGER MENU TOGGLE
-  const menuToggle = document.querySelector('.menu-toggle');
-  const navLinks = document.querySelector('.nav-links');
+    // Header scroll shadow & Floating Back-to-Top visibility
+    const header = document.querySelector('.site-header');
+    const floatingTopBtn = document.getElementById('floatingTopBtn');
 
-  if (menuToggle && navLinks) {
-    // Toggle menu open/close on button tap
-    menuToggle.addEventListener('click', (e) => {
-      e.stopPropagation();
-      const isActive = navLinks.classList.toggle('active');
-      menuToggle.setAttribute('aria-expanded', isActive);
-      menuToggle.classList.toggle('is-open', isActive);
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 40) {
+        header.classList.add('scrolled');
+      } else {
+        header.classList.remove('scrolled');
+      }
+
+      if (window.scrollY > 450) {
+        floatingTopBtn.classList.add('visible');
+      } else {
+        floatingTopBtn.classList.remove('visible');
+      }
     });
 
-    // Close menu when tapping any link inside it
-    navLinks.querySelectorAll('a').forEach(link => {
-      link.addEventListener('click', () => {
-        navLinks.classList.remove('active');
-        menuToggle.setAttribute('aria-expanded', 'false');
-        menuToggle.classList.remove('is-open');
+    // Smooth Back-to-Top
+    document.querySelectorAll('.scroll-top-trigger').forEach(trigger => {
+      trigger.addEventListener('click', (e) => {
+        e.preventDefault();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
       });
     });
 
-    // Close menu when tapping outside of it
-    document.addEventListener('click', (e) => {
-      if (!navLinks.contains(e.target) && !menuToggle.contains(e.target)) {
-        navLinks.classList.remove('active');
+    // Mobile Navigation Toggle
+    const menuToggle = document.getElementById('menuToggle');
+    const navLinks = document.getElementById('navLinks');
+
+    menuToggle.addEventListener('click', () => {
+      const isOpen = navLinks.classList.toggle('open');
+      menuToggle.classList.toggle('active', isOpen);
+      menuToggle.setAttribute('aria-expanded', isOpen);
+    });
+
+    navLinks.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        navLinks.classList.remove('open');
+        menuToggle.classList.remove('active');
         menuToggle.setAttribute('aria-expanded', 'false');
-        menuToggle.classList.remove('is-open');
-      }
+      });
     });
-  }
 
-  // 3. BOOKING FORM SIMULATION / SUBMISSION (If present on page)
-  const bookingForm = document.getElementById('bookingForm');
-  const formFeedback = document.getElementById('formFeedback');
+    // Frame Style Switcher (Matted / Square / Full Bleed)
+    const galleryGrid = document.getElementById('galleryGrid');
+    const mattedBtn = document.getElementById('mattedModeBtn');
+    const squareBtn = document.getElementById('squareModeBtn');
+    const bleedBtn = document.getElementById('bleedModeBtn');
 
-  if (bookingForm) {
-    bookingForm.addEventListener('submit', (e) => {
-      e.preventDefault();
-      
-      const submitBtn = bookingForm.querySelector('.submit-button');
-      if (submitBtn) {
-        submitBtn.disabled = true;
-        submitBtn.textContent = 'Sending Inquiry...';
-      }
+    function setFrameMode(mode, activeBtn) {
+      galleryGrid.classList.remove('square-mode', 'full-bleed');
+      [mattedBtn, squareBtn, bleedBtn].forEach(b => b.classList.remove('active'));
+      if (mode) galleryGrid.classList.add(mode);
+      activeBtn.classList.add('active');
+    }
 
-      setTimeout(() => {
-        if (formFeedback) {
-          formFeedback.style.color = '#d4af37';
-          formFeedback.textContent = 'Thank you! Your booking inquiry has been sent successfully. We will get back to you shortly.';
-        }
-        bookingForm.reset();
-        if (submitBtn) {
-          submitBtn.disabled = false;
-          submitBtn.textContent = 'Send Booking Enquiry ↗';
-        }
-      }, 1200);
+    mattedBtn.addEventListener('click', () => setFrameMode('', mattedBtn));
+    squareBtn.addEventListener('click', () => setFrameMode('square-mode', squareBtn));
+    bleedBtn.addEventListener('click', () => setFrameMode('full-bleed', bleedBtn));
+
+    // Category Filtering + Counter
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const artPieces = Array.from(document.querySelectorAll('.art-piece'));
+    const plateCounter = document.getElementById('plateCounter');
+
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+
+        const filter = btn.dataset.filter;
+        let visibleCount = 0;
+
+        artPieces.forEach(piece => {
+          const match = filter === 'all' || piece.dataset.category === filter;
+          piece.style.display = match ? 'flex' : 'none';
+          if (match) visibleCount++;
+        });
+
+        plateCounter.textContent = `Showing ${visibleCount} ${visibleCount === 1 ? 'Plate' : 'Plates'}`;
+      });
     });
-  }
-});
+
+    // Lightbox Inspection Viewer
+    const lightbox = document.getElementById('lightboxModal');
+    const lightboxImg = document.getElementById('lightboxImg');
+    const lightboxPlate = document.getElementById('lightboxPlate');
+    const lightboxTitle = document.getElementById('lightboxTitle');
+    const lightboxDesc = document.getElementById('lightboxDesc');
+    const lightboxRegion = document.getElementById('lightboxRegion');
+    const lightboxService = document.getElementById('lightboxService');
+    const lbCloseBtn = document.getElementById('lbCloseBtn');
+    const lbPrevBtn = document.getElementById('lbPrevBtn');
+    const lbNextBtn = document.getElementById('lbNextBtn');
+
+    let currentIdx = 0;
+
+    function openLightbox(index) {
+      currentIdx = (index + artPieces.length) % artPieces.length;
+      const piece = artPieces[currentIdx];
+      const img = piece.querySelector('.frame-mat img');
+      const plateNo = piece.querySelector('.plaque-plate-no').textContent;
+      const category = piece.querySelector('.plaque-meta span').textContent;
+      const title = piece.querySelector('.exhibition-plaque h3').textContent;
+      const desc = piece.querySelector('.exhibition-plaque p').textContent;
+      const footerSpans = piece.querySelectorAll('.plaque-footer span');
+
+      lightboxImg.src = img.currentSrc || img.src;
+      lightboxImg.alt = img.alt;
+      lightboxPlate.textContent = `${plateNo} · ${category}`;
+      lightboxTitle.textContent = title;
+      lightboxDesc.textContent = desc;
+      lightboxRegion.textContent = footerSpans[0] ? footerSpans[0].textContent : 'Kenya';
+      lightboxService.textContent = footerSpans[1] ? footerSpans[1].textContent.replace(' →', '') : 'Event Production';
+
+      lightbox.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeLightbox() {
+      lightbox.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    artPieces.forEach((piece, idx) => {
+      piece.addEventListener('click', () => openLightbox(idx));
+    });
+
+    lbCloseBtn.addEventListener('click', closeLightbox);
+    lbPrevBtn.addEventListener('click', () => openLightbox(currentIdx - 1));
+    lbNextBtn.addEventListener('click', () => openLightbox(currentIdx + 1));
+
+    lightbox.addEventListener('click', (e) => {
+      if (e.target === lightbox) closeLightbox();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (!lightbox.classList.contains('open')) return;
+      if (e.key === 'Escape') closeLightbox();
+      if (e.key === 'ArrowLeft') openLightbox(currentIdx - 1);
+      if (e.key === 'ArrowRight') openLightbox(currentIdx + 1);
+    });
   </script>
 </body>
 </html>

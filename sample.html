@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KOVA Roasters — Brand Launch</title>
+  <style>
+    :root {
+      /* 60-30-10 Color Rule */
+      --bg-neutral: #F7F4EF;     /* 60% Warm Off-White */
+      --brand-primary: #1C2520;  /* 30% Deep Espresso Green */
+      --accent-cta: #D96B27;     /* 10% Terracotta Accent */
+      --text-muted: #5A625E;
+      --surface-card: #FFFFFF;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--bg-neutral);
+      color: var(--brand-primary);
+      line-height: 1.6;
+    }
+
+    /* Lock scroll while intro window is open */
+    body.modal-open {
+      overflow: hidden;
+    }
+
+    /* =========================================
+       1. BRAND INTRODUCTION WINDOW (OVERLAY)
+       ========================================= */
+    .window-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      background: rgba(20, 27, 23, 0.72);
+      backdrop-filter: blur(8px);
+      display: grid;
+      place-items: center;
+      padding: 1.5rem;
+      opacity: 1;
+      visibility: visible;
+      transition: opacity 0.45s ease, visibility 0.45s ease;
+    }
+
+    .window-backdrop.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .brand-window {
+      position: relative;
+      width: 100%;
+      max-width: 840px;
+      background: var(--bg-neutral);
+      border-radius: 16px;
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      box-shadow: 0 28px 60px rgba(0, 0, 0, 0.35);
+      transform: translateY(0) scale(1);
+      transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .window-backdrop.hidden .brand-window {
+      transform: translateY(20px) scale(0.97);
+    }
+
+    .close-btn {
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+      z-index: 10;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(255, 255, 255, 0.9);
+      color: var(--brand-primary);
+      font-size: 1.2rem;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      transition: transform 0.2s ease;
+    }
+
+    .close-btn:hover {
+      transform: scale(1.08);
+    }
+
+    .window-content {
+      padding: 3rem 2.75rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 1.25rem;
+    }
+
+    .brand-badge {
+      display: inline-block;
+      width: fit-content;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent-cta);
+      border: 1px solid var(--accent-cta);
+      padding: 0.3rem 0.65rem;
+      border-radius: 999px;
+    }
+
+    .window-content h1 {
+      font-size: 2.35rem;
+      line-height: 1.12;
+      letter-spacing: -0.02em;
+    }
+
+    .window-content p {
+      font-size: 1rem;
+      color: var(--text-muted);
+      max-width: 36ch;
+    }
+
+    .cta-group {
+      margin-top: 0.5rem;
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+    }
+
+    .btn-primary {
+      background: var(--accent-cta);
+      color: #FFFFFF;
+      border: none;
+      cursor: pointer;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+      padding: 0.85rem 1.6rem;
+      border-radius: 8px;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    .btn-primary:hover {
+      opacity: 0.92;
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: var(--brand-primary);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.9rem;
+      border-bottom: 1.5px solid var(--brand-primary);
+      padding-bottom: 2px;
+    }
+
+    .window-visual {
+      background: var(--brand-primary);
+      color: var(--bg-neutral);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 2.5rem;
+    }
+
+    .product-pedestal {
+      width: 170px;
+      height: 220px;
+      background: linear-gradient(145deg, #2A3830, #141B17);
+      border: 2px solid var(--accent-cta);
+      border-radius: 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 1rem;
+      box-shadow: 0 20px 35px rgba(0, 0, 0, 0.35);
+    }
+
+    .product-pedestal span {
+      font-size: 0.7rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--accent-cta);
+      margin-bottom: 0.4rem;
+    }
+
+    .product-pedestal strong {
+      font-size: 1.5rem;
+      letter-spacing: 0.08em;
+    }
+
+    .visual-caption {
+      margin-top: 1.25rem;
+      font-size: 0.8rem;
+      letter-spacing: 0.06em;
+      opacity: 0.75;
+      text-transform: uppercase;
+    }
+
+    /* =========================================
+       2. MAIN BRAND WEBSITE (REVEALED ON CLICK)
+       ========================================= */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(247, 244, 239, 0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid rgba(28, 37, 32, 0.08);
+    }
+
+    .nav-container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 1.1rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      font-weight: 800;
+      font-size: 1.25rem;
+      letter-spacing: 0.1em;
+      color: var(--brand-primary);
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1.75rem;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--brand-primary);
+      font-size: 0.92rem;
+      font-weight: 500;
+    }
+
+    .reopen-btn {
+      background: transparent;
+      border: 1px solid var(--brand-primary);
+      color: var(--brand-primary);
+      padding: 0.4rem 0.85rem;
+      border-radius: 6px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    .reopen-btn:hover {
+      background: var(--brand-primary);
+      color: var(--bg-neutral);
+    }
+
+    main {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 4rem 1.5rem 6rem;
+    }
+
+    .hero-banner {
+      background: var(--brand-primary);
+      color: var(--bg-neutral);
+      border-radius: 18px;
+      padding: 4rem 3rem;
+      margin-bottom: 4rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .hero-banner span {
+      color: var(--accent-cta);
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    .hero-banner h2 {
+      font-size: 2.5rem;
+      line-height: 1.15;
+      max-width: 22ch;
+    }
+
+    .hero-banner p {
+      color: rgba(247, 244, 239, 0.8);
+      max-width: 52ch;
+    }
+
+    .section-title {
+      font-size: 1.65rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 4.5rem;
+    }
+
+    .product-card {
+      background: var(--surface-card);
+      border: 1px solid rgba(28, 37, 32, 0.08);
+      border-radius: 14px;
+      padding: 1.75rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .product-tag {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--accent-cta);
+    }
+
+    .product-card h3 {
+      font-size: 1.2rem;
+    }
+
+    .product-card p {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      flex-grow: 1;
+    }
+
+    .product-footer {
+      margin-top: 0.75rem;
+      padding-top: 0.75rem;
+      border-top: 1px solid rgba(28, 37, 32, 0.08);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-weight: 700;
+    }
+
+    .story-box {
+      background: var(--surface-card);
+      border-left: 4px solid var(--accent-cta);
+      border-radius: 12px;
+      padding: 2.5rem;
+    }
+
+    .story-box h2 {
+      margin-bottom: 0.75rem;
+    }
+
+    .story-box p {
+      color: var(--text-muted);
+      max-width: 68ch;
+    }
+
+    @media (max-width: 680px) {
+      .brand-window {
+        grid-template-columns: 1fr;
+      }
+      .window-visual {
+        order: -1;
+        padding: 2rem;
+      }
+      .window-content {
+        padding: 2rem 1.75rem;
+      }
+      .hero-banner {
+        padding: 2.5rem 1.75rem;
+      }
+    }
+  </style>
+</head>
+<body class="modal-open">
+
+  <!-- =========================================
+       1. MARKETING INTRODUCTION WINDOW
+       ========================================= -->
+  <div class="window-backdrop" id="introWindow" role="dialog" aria-modal="true" aria-labelledby="windowTitle">
+    <section class="brand-window">
+      <button class="close-btn" id="closeWindowBtn" aria-label="Close window">&times;</button>
+
+      <div class="window-content">
+        <span class="brand-badge">Introducing KOVA</span>
+        <h1 id="windowTitle">Small-batch coffee, roasted for clarity.</h1>
+        <p>
+          Single-origin East African beans sourced directly from high-altitude farms and delivered within 48 hours of roasting.
+        </p>
+        <div class="cta-group">
+          <button type="button" class="btn-primary" id="exploreLaunchBtn">Explore the Launch</button>
+          <button type="button" class="btn-secondary" id="ourStoryBtn">Our Story</button>
+        </div>
+      </div>
+
+      <div class="window-visual">
+        <div class="product-pedestal">
+          <span>No. 01 Reserve</span>
+          <strong>KOVA</strong>
+        </div>
+        <div class="visual-caption">100% Washed Arabica</div>
+      </div>
+    </section>
+  </div>
+
+  <!-- =========================================
+       2. MAIN SITE CONTENT
+       ========================================= -->
+  <header>
+    <div class="nav-container">
+      <a href="#" class="logo">KOVA</a>
+      <nav class="nav-links">
+        <a href="#launch-collection">Launch Roast</a>
+        <a href="#story">Our Story</a>
+        <button type="button" class="reopen-btn" id="reopenWindowBtn">Re-open Intro</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero-banner">
+      <span>Launch Collection • 2026</span>
+      <h2>Freshly roasted to order. Zero warehouse shelf time.</h2>
+      <p>
+        Welcome to the official KOVA launch store. Browse our inaugural single-origin harvest below.
+      </p>
+    </section>
+
+    <section id="launch-collection">
+      <h2 class="section-title">Inaugural Release</h2>
+      <div class="product-grid">
+        <article class="product-card">
+          <span class="product-tag">No. 01 Reserve</span>
+          <h3>Nyeri Peaberry</h3>
+          <p>Bright notes of blood orange, cane sugar, and jasmine with a clean, crisp finish.</p>
+          <div class="product-footer">
+            <span>KES 1,800 / 250g</span>
+            <a href="#launch-collection" class="btn-secondary">Select</a>
+          </div>
+        </article>
+
+        <article class="product-card">
+          <span class="product-tag">No. 02 Lot</span>
+          <h3>Mount Elgon Honey</h3>
+          <p>Medium-light roast highlighting toasted almond, red plum, and silky cocoa body.</p>
+          <div class="product-footer">
+            <span>KES 1,650 / 250g</span>
+            <a href="#launch-collection" class="btn-secondary">Select</a>
+          </div>
+        </article>
+
+        <article class="product-card">
+          <span class="product-tag">Tasting Flight</span>
+          <h3>Launch Discovery Box</h3>
+          <p>Three 100g packs from our inaugural roast cycle—ideal for pour-over and AeroPress.</p>
+          <div class="product-footer">
+            <span>KES 2,400 / Box</span>
+            <a href="#launch-collection" class="btn-secondary">Select</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="story" class="story-box">
+      <h2>Why We Started KOVA</h2>
+      <p>
+        Great coffee loses its nuance weeks after roasting. KOVA works directly with smallholder washing stations across the highlands, roasting in micro-lots every Tuesday and Thursday so every bag arrives at peak flavor.
+      </p>
+    </section>
+  </main>
+
+  <script>
+    const introWindow = document.getElementById("introWindow");
+    const closeWindowBtn = document.getElementById("closeWindowBtn");
+    const exploreLaunchBtn = document.getElementById("exploreLaunchBtn");
+    const ourStoryBtn = document.getElementById("ourStoryBtn");
+    const reopenWindowBtn = document.getElementById("reopenWindowBtn");
+
+    function enterSite(targetSectionId) {
+      introWindow.classList.add("hidden");
+      document.body.classList.remove("modal-open");
+
+      if (targetSectionId) {
+        const target = document.getElementById(targetSectionId);
+        if (target) {
+          setTimeout(() => {
+            target.scrollIntoView({ behavior: "smooth" });
+          }, 200);
+        }
+      }
+    }
+
+    // "Explore the Launch" enters the site and jumps to the launch collection
+    exploreLaunchBtn.addEventListener("click", () => enterSite("launch-collection"));
+
+    // "Our Story" enters the site and scrolls directly to the brand story
+    ourStoryBtn.addEventListener("click", () => enterSite("story"));
+
+    // Close button or clicking outside the card enters the top of the site
+    closeWindowBtn.addEventListener("click", () => enterSite());
+    introWindow.addEventListener("click", (e) => {
+      if (e.target === introWindow) enterSite();
+    });
+
+    // Escape key support
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && !introWindow.classList.contains("hidden")) {
+        enterSite();
+      }
+    });
+
+    // Button in header to preview the intro window again
+    reopenWindowBtn.addEventListener("click", () => {
+      introWindow.classList.remove("hidden");
+      document.body.classList.add("modal-open");
+    });
+  </script>
+</body>
+</html>

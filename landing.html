@@ -6,7 +6,7 @@
   <meta name="description" content="Professional MC and event hosting for weddings, corporate events, and celebrations by Markotee Entertainment.">
   <title>Markotee Entertainment | Memorable Events</title>
 
-  <!-- Modern & Professional Google Fonts (Playfair Display + Plus Jakarta Sans) -->
+  <!-- Google Fonts: Playfair Display + Plus Jakarta Sans -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -14,11 +14,17 @@
   <link rel="stylesheet" href="landing.css">
   <script src="script.js" defer></script>
 
-  <!-- Inline Font Enhancements for Instant Professional Rendering -->
   <style>
     :root {
       --font-heading: 'Playfair Display', serif;
       --font-body: 'Plus Jakarta Sans', sans-serif;
+      --mkt-dark: #0A0A0D;
+      --mkt-card: #121218;
+      --mkt-gold: #E5B94C;
+      --mkt-gold-soft: #FFF0B3;
+      --mkt-ivory: #F8F7F4;
+      --mkt-muted: #B4B3BE;
+      --mkt-line: rgba(255, 255, 255, 0.1);
     }
 
     body {
@@ -27,9 +33,13 @@
       -moz-osx-font-smoothing: grayscale;
     }
 
-    h1, h2, h3, h4, h5, h6, 
-    .brand-name, 
-    .service-info h3, 
+    body.mkt-intro-open {
+      overflow: hidden;
+    }
+
+    h1, h2, h3, h4, h5, h6,
+    .brand-name,
+    .service-info h3,
     .quote-inner blockquote {
       font-family: var(--font-heading) !important;
       letter-spacing: -0.01em;
@@ -38,29 +48,411 @@
     .nav-links, .button, input, select, textarea, label, p, small {
       font-family: var(--font-body) !important;
     }
+
+    /* ============================================================
+       MODERN SPLIT WELCOME WINDOW (MC VISUAL -> INTRO -> SITE.HTML)
+       ============================================================ */
+    .mkt-welcome-curtain {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: var(--mkt-dark);
+      color: var(--mkt-ivory);
+      display: grid;
+      grid-template-columns: 0.92fr 1.08fr;
+      transition: transform 0.85s cubic-bezier(0.77, 0, 0.175, 1), opacity 0.5s ease;
+    }
+
+    .mkt-welcome-curtain.is-closed {
+      transform: translateY(-100%);
+      pointer-events: none;
+    }
+
+    /* Left: Portrait / Team Visual Pops & Settles In First */
+    .mkt-welcome-visual {
+      position: relative;
+      height: 100%;
+      overflow: hidden;
+      background: #14141A;
+      border-right: 1px solid var(--mkt-line);
+    }
+
+    .mkt-photo-frame {
+      width: 100%;
+      height: 100%;
+      opacity: 0;
+      transform: scale(1.08) translateY(18px);
+      animation: mktPhotoArrive 1.05s cubic-bezier(0.22, 1, 0.36, 1) 0.12s forwards;
+    }
+
+    @keyframes mktPhotoArrive {
+      to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+      }
+    }
+
+    .mkt-photo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 15%;
+      display: block;
+    }
+
+    .mkt-photo-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        to top,
+        rgba(10, 10, 13, 0.92) 0%,
+        rgba(10, 10, 13, 0.22) 50%,
+        rgba(10, 10, 13, 0.3) 100%
+      );
+      pointer-events: none;
+    }
+
+    .mkt-photo-meta {
+      position: absolute;
+      left: 2.25rem;
+      right: 2.25rem;
+      bottom: 2.25rem;
+      padding-top: 1rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.18);
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 1rem;
+      opacity: 0;
+      animation: mktFadeIn 0.7s ease 0.75s forwards;
+    }
+
+    .mkt-photo-meta strong {
+      display: block;
+      font-family: var(--font-heading) !important;
+      font-size: 1.45rem;
+      font-weight: 600;
+      color: #FFFFFF;
+    }
+
+    .mkt-photo-meta span {
+      font-size: 0.72rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--mkt-gold);
+    }
+
+    /* Right: Brand Introduction & Growth Story Follow */
+    .mkt-welcome-content {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 2.75rem 4rem;
+      overflow-y: auto;
+    }
+
+    .mkt-welcome-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 1.25rem;
+      border-bottom: 1px solid var(--mkt-line);
+      opacity: 0;
+      animation: mktFadeIn 0.65s ease 0.45s forwards;
+    }
+
+    .mkt-welcome-tag {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--mkt-gold);
+    }
+
+    .mkt-skip-btn {
+      color: var(--mkt-muted);
+      text-decoration: none;
+      font-size: 0.74rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      transition: color 0.25s ease;
+    }
+
+    .mkt-skip-btn:hover {
+      color: #FFFFFF;
+    }
+
+    .mkt-welcome-main {
+      max-width: 500px;
+      margin: 2.25rem 0;
+    }
+
+    .mkt-step {
+      opacity: 0;
+      transform: translateY(16px);
+      animation: mktRise 0.75s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    .mkt-step-1 { animation-delay: 0.55s; }
+    .mkt-step-2 { animation-delay: 0.72s; }
+    .mkt-step-3 { animation-delay: 0.9s; }
+    .mkt-step-4 { animation-delay: 1.08s; }
+
+    @keyframes mktRise {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes mktFadeIn {
+      to { opacity: 1; }
+    }
+
+    .mkt-welcome-headline {
+      font-family: var(--font-heading) !important;
+      font-size: clamp(2.2rem, 3.6vw, 3.25rem);
+      font-weight: 600;
+      line-height: 1.1;
+      color: #FFFFFF;
+      margin-bottom: 1.25rem;
+    }
+
+    .mkt-welcome-headline em {
+      font-style: italic;
+      color: var(--mkt-gold);
+    }
+
+    .mkt-welcome-copy {
+      font-size: 0.98rem;
+      line-height: 1.7;
+      color: #D4D3DC;
+      margin-bottom: 1.5rem;
+    }
+
+    .mkt-growth-card {
+      background: rgba(255, 255, 255, 0.03);
+      border-left: 3px solid var(--mkt-gold);
+      border-radius: 0 12px 12px 0;
+      padding: 1rem 1.2rem;
+      margin-bottom: 1.85rem;
+    }
+
+    .mkt-growth-card small {
+      display: block;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--mkt-gold-soft);
+      margin-bottom: 0.35rem;
+    }
+
+    .mkt-growth-card p {
+      font-size: 0.9rem;
+      line-height: 1.6;
+      color: var(--mkt-muted);
+      margin: 0;
+    }
+
+    .mkt-welcome-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .mkt-btn-explore {
+      position: relative;
+      overflow: hidden;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.7rem;
+      background: linear-gradient(135deg, #F3D078 0%, #D4A024 100%);
+      color: #0A0A0D;
+      text-decoration: none;
+      border: none;
+      padding: 0.95rem 1.85rem;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      cursor: pointer;
+      box-shadow: 0 12px 28px rgba(229, 185, 76, 0.25);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .mkt-btn-explore:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 16px 36px rgba(229, 185, 76, 0.38);
+    }
+
+    .mkt-btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: #FFFFFF;
+      text-decoration: none;
+      border: 1px solid rgba(229, 185, 76, 0.45);
+      padding: 0.92rem 1.4rem;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      transition: background 0.25s ease, border-color 0.25s ease;
+    }
+
+    .mkt-btn-secondary:hover {
+      background: rgba(229, 185, 76, 0.12);
+      border-color: var(--mkt-gold);
+    }
+
+    .mkt-welcome-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--mkt-line);
+      font-size: 0.76rem;
+      color: var(--mkt-muted);
+      opacity: 0;
+      animation: mktFadeIn 0.65s ease 1.15s forwards;
+    }
+
+    /* Subtle Re-open Trigger in Header */
+    .mkt-reopen-link {
+      background: transparent;
+      border: 1px solid rgba(229, 185, 76, 0.45);
+      color: inherit;
+      padding: 0.45rem 0.85rem;
+      border-radius: 6px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: border-color 0.25s ease, transform 0.2s ease;
+    }
+
+    .mkt-reopen-link:hover {
+      border-color: var(--mkt-gold);
+      transform: translateY(-1px);
+    }
+
+    @media (max-width: 900px) {
+      .mkt-welcome-curtain {
+        grid-template-columns: 1fr;
+        grid-template-rows: 42vh 1fr;
+        overflow-y: auto;
+      }
+      .mkt-welcome-visual {
+        border-right: none;
+        border-bottom: 1px solid var(--mkt-line);
+      }
+      .mkt-photo-meta {
+        left: 1.25rem;
+        right: 1.25rem;
+        bottom: 1.25rem;
+      }
+      .mkt-welcome-content {
+        padding: 1.75rem 1.4rem 2.25rem;
+      }
+      .mkt-welcome-main {
+        margin: 1.5rem 0;
+      }
+    }
   </style>
 </head>
-<body>
+<body class="mkt-intro-open">
+
+  <!-- ============================================================
+       WELCOME / INTRODUCTION WINDOW (LINKS TO site.html)
+       ============================================================ -->
+  <section class="mkt-welcome-curtain" id="mktWelcomeCurtain" aria-label="Welcome to Markotee Entertainment">
+    <!-- Left: Photo Pops & Settles In First -->
+    <div class="mkt-welcome-visual">
+      <div class="mkt-photo-frame">
+        <img
+          src="/images/WhatsApp%20Image%202026-12-05%20at%2017.24.16.jpeg"
+          alt="Markotee Entertainment crew standing together beneath a green arch"
+        />
+        <div class="mkt-photo-overlay"></div>
+      </div>
+
+      <div class="mkt-photo-meta">
+        <div>
+          <strong>MC Markotee</strong>
+          <span>Markotee Entertainment</span>
+        </div>
+        <span>Your Moment • Our Spotlight</span>
+      </div>
+    </div>
+
+    <!-- Right: Introduction & Growth Story -->
+    <div class="mkt-welcome-content">
+      <div class="mkt-welcome-top">
+        <span class="mkt-welcome-tag">Markotee Entertainment</span>
+        <a href="site.html" class="mkt-skip-btn" id="mktSkipWelcome">Enter Site &rarr;</a>
+      </div>
+
+      <div class="mkt-welcome-main">
+        <h2 class="mkt-welcome-headline mkt-step mkt-step-1">
+          Creating Moments<br><em>That Stay With You.</em>
+        </h2>
+
+        <p class="mkt-welcome-copy mkt-step mkt-step-2">
+          Welcome to <strong>Markotee Entertainment</strong>—where warmth, poise, and lively stage energy come together for weddings, corporate gatherings, and milestones that matter.
+        </p>
+
+        <div class="mkt-growth-card mkt-step mkt-step-3">
+          <small>Growing Beyond the Stage</small>
+          <p>
+            Every event we host is built on teamwork and care, while our <strong>School of Impact</strong> nurtures confident communicators and future hosts.
+          </p>
+        </div>
+
+        <div class="mkt-welcome-actions mkt-step mkt-step-4">
+          <a href="site.html" class="mkt-btn-explore" id="mktExploreBtn">
+            Enter Site <span>&rarr;</span>
+          </a>
+          <a href="site.html#contact" class="mkt-btn-secondary" id="mktBookBtn">
+            Book Your Event ↗
+          </a>
+        </div>
+      </div>
+
+      <div class="mkt-welcome-bottom">
+        <span>Elegance • Energy • Excellence</span>
+        <span>Made for moments that matter</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- FLOATING QUICK BACK TO TOP BUTTON -->
+  <button class="floating-back-top" id="floatingBackTop" aria-label="Back to top">↑</button>
+
   <!-- HEADER & NAVIGATION -->
   <header class="site-header" id="top">
     <nav class="navbar container" aria-label="Main navigation">
       <div class="logo">
         <a href="#top">
-          <img src="/images/WhatsApp Image 2026-09-29 at 03.18.27 (1).jpeg" alt="Markotee Entertainment Logo" />
+          <img src="/images/WhatsApp%20Image%202026-09-29%20at%2003.18.27%20(1).jpeg" alt="Markotee Entertainment Logo" />
         </a>
       </div>
 
-      <button class="menu-toggle" aria-label="Open navigation menu" aria-expanded="false">
+      <button class="menu-toggle" id="menuToggle" aria-label="Open navigation menu" aria-expanded="false">
         <span></span><span></span><span></span>
       </button>
 
-      <div class="nav-links">
+      <div class="nav-links" id="navLinks">
         <a class="nav-link active" href="#top">Home</a>
         <a class="nav-link" href="about.html">About Us</a>
         <a class="nav-link" href="services.html">Services</a>
         <a class="nav-link" href="school.html">School of Impact</a>
         <a class="nav-link" href="gallery.html">Gallery</a>
         <a class="nav-link" href="#contact">Contact</a>
+        <button type="button" class="mkt-reopen-link" id="mktReopenWelcome">Welcome</button>
         <a class="nav-cta" href="#contact">Book Your Event ↗</a>
       </div>
     </nav>
@@ -128,7 +520,7 @@
     <section class="section about-section" id="about">
       <div class="container about-grid">
         <div class="about-visual">
-          <img src="/images/image2.jpg.jpg"
+          <img src="https://images.unsplash.com/photo-1506157786151-b8491531f063?auto=format&fit=crop&w=1000&q=85"
                alt="Audience enjoying a live event hosted by Markotee Entertainment">
 
           <div class="image-caption">
@@ -262,7 +654,7 @@
 
         <div class="gallery-grid">
           <figure class="gallery-item gallery-tall">
-            <img src="/images/vedio.jpg.mp4"
+            <img src="https://images.unsplash.com/photo-1505236858219-8359eb29e329?auto=format&fit=crop&w=1000&q=85"
                  alt="Live event stage hosting">
             <figcaption>Live Experiences</figcaption>
           </figure>
@@ -370,8 +762,23 @@
         </span>
       </a>
 
-      <p>Professional hosting. Unforgettable moments.</p>
-      <a class="back-top" href="#top">BACK TO TOP ↑</a>
+      <!-- SOCIAL MEDIA SVG ICONS -->
+      <div class="social-links">
+        <a class="social-icon" href="https://wa.me/254729321978" target="_blank" rel="noopener" aria-label="WhatsApp">
+          <svg viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981z"/></svg>
+        </a>
+        <a class="social-icon" href="#" target="_blank" rel="noopener" aria-label="Instagram">
+          <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+        </a>
+        <a class="social-icon" href="#" target="_blank" rel="noopener" aria-label="Facebook">
+          <svg viewBox="0 0 24 24"><path d="M9 8H6v4h3v12h5V12h3.642L18 8h-4V6.333C14 5.374 14.5 5 15.5 5H18V0h-3.808C10.592 0 9 1.583 9 4.615V8z"/></svg>
+        </a>
+        <a class="social-icon" href="#" target="_blank" rel="noopener" aria-label="YouTube">
+          <svg viewBox="0 0 24 24"><path d="M19.615 3.184c-3.604-.246-11.631-.245-15.23 0-3.897.266-4.356 2.62-4.385 8.816.029 6.185.484 8.549 4.385 8.816 3.6.245 11.626.246 15.23 0 3.897-.266 4.356-2.62 4.385-8.816-.029-6.185-.484-8.549-4.385-8.816zm-10.615 12.816v-8l8 3.993-8 4.007z"/></svg>
+        </a>
+      </div>
+
+      <a class="back-top" id="footerBackTop" href="#top">BACK TO TOP ↑</a>
     </div>
 
     <div class="container footer-bottom">
@@ -381,7 +788,27 @@
   </footer>
 
   <script>
-     
+    (function () {
+      const curtain = document.getElementById("mktWelcomeCurtain");
+      const reopenBtn = document.getElementById("mktReopenWelcome");
+
+      if (!curtain) return;
+
+      if (reopenBtn) {
+        reopenBtn.addEventListener("click", () => {
+          const animated = curtain.querySelectorAll(
+            ".mkt-photo-frame, .mkt-photo-meta, .mkt-welcome-top, .mkt-step, .mkt-welcome-bottom"
+          );
+          animated.forEach((el) => {
+            el.style.animation = "none";
+            void el.offsetWidth;
+            el.style.animation = "";
+          });
+          curtain.classList.remove("is-closed");
+          document.body.classList.add("mkt-intro-open");
+        });
+      }
+    })();
   </script>
 </body>
 </html>

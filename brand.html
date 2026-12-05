@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Brand Spotlight & Advertising Window for Markotee Entertainment and Markotee School of Impact." />
+  <title>Brand Spotlight Window | Markotee Entertainment</title>
+
+  <!-- Google Fonts: Playfair Display + Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg-obsidian: #09090B;
+      --bg-charcoal: #121216;
+      --bg-card: #16161B;
+      --gold: #D4AF37;
+      --gold-light: #F3E5AB;
+      --gold-dark: #AA8A2A;
+      --gold-border: rgba(212, 175, 55, 0.28);
+      --text-primary: #F4F4F5;
+      --text-muted: #A1A1AA;
+      --border-subtle: rgba(255, 255, 255, 0.08);
+      --font-heading: 'Playfair Display', Georgia, serif;
+      --font-body: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-obsidian);
+      color: var(--text-primary);
+      font-family: var(--font-body);
+      line-height: 1.65;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 28px 18px;
+      background-image:
+        radial-gradient(circle at 20% 15%, rgba(212, 175, 55, 0.14), transparent 50%),
+        radial-gradient(circle at 85% 85%, rgba(212, 175, 55, 0.09), transparent 50%);
+    }
+
+    .spotlight-window {
+      width: 100%;
+      max-width: 920px;
+      background: var(--bg-charcoal);
+      border: 1px solid var(--gold-border);
+      border-radius: var(--radius-lg);
+      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.72);
+      overflow: hidden;
+    }
+
+    .window-topbar {
+      padding: 16px 24px;
+      background: rgba(9, 9, 11, 0.65);
+      border-bottom: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .brand-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    .brand-tag span {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--gold);
+    }
+
+    .back-link {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      text-decoration: none;
+      transition: var(--transition);
+    }
+
+    .back-link:hover {
+      color: var(--gold-light);
+    }
+
+    .window-body {
+      padding: clamp(24px, 4vw, 42px);
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 32px;
+      align-items: center;
+    }
+
+    .kicker {
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 10px;
+      display: block;
+    }
+
+    h1 {
+      font-family: var(--font-heading);
+      font-size: clamp(1.9rem, 3.6vw, 2.85rem);
+      line-height: 1.15;
+      color: #fff;
+      margin-bottom: 14px;
+    }
+
+    h1 em {
+      font-style: italic;
+      font-weight: 500;
+      background: linear-gradient(135deg, var(--gold-light), var(--gold));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .pitch-copy {
+      color: var(--text-muted);
+      font-size: 0.98rem;
+      margin-bottom: 22px;
+    }
+
+    .tab-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 22px;
+    }
+
+    .campaign-tab {
+      padding: 8px 15px;
+      border-radius: 999px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-muted);
+      font-family: var(--font-body);
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .campaign-tab.active,
+    .campaign-tab:hover {
+      border-color: var(--gold);
+      color: var(--bg-obsidian);
+      background: linear-gradient(135deg, var(--gold-light), var(--gold));
+      font-weight: 700;
+    }
+
+    .ad-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      margin-bottom: 24px;
+    }
+
+    .ad-card h2 {
+      font-family: var(--font-heading);
+      font-size: 1.3rem;
+      color: var(--gold-light);
+      margin-bottom: 8px;
+    }
+
+    .ad-card p {
+      font-size: 0.92rem;
+      color: var(--text-primary);
+      margin-bottom: 14px;
+    }
+
+    .ad-highlights {
+      list-style: none;
+      display: grid;
+      gap: 6px;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+
+    .ad-highlights li::before {
+      content: '✦ ';
+      color: var(--gold);
+    }
+
+    .cta-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .btn-gold {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 24px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--gold-light), var(--gold));
+      color: var(--bg-obsidian);
+      font-weight: 700;
+      font-size: 0.88rem;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .btn-gold:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 26px rgba(212, 175, 55, 0.32);
+    }
+
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 20px;
+      border-radius: 999px;
+      background: transparent;
+      border: 1px solid var(--gold-border);
+      color: var(--gold-light);
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: 0.86rem;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .btn-outline:hover {
+      background: rgba(212, 175, 55, 0.1);
+      border-color: var(--gold);
+    }
+
+    /* Right Feature Panel */
+    .visual-frame {
+      background: var(--bg-card);
+      border: 1px solid var(--gold-border);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .quote-box {
+      font-family: var(--font-heading);
+      font-style: italic;
+      font-size: 1.2rem;
+      color: #fff;
+      line-height: 1.45;
+      padding-left: 16px;
+      border-left: 3px solid var(--gold);
+    }
+
+    .meta-list {
+      display: grid;
+      gap: 12px;
+      border-top: 1px solid var(--border-subtle);
+      padding-top: 18px;
+      font-size: 0.85rem;
+    }
+
+    .meta-item {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .meta-item span {
+      color: var(--text-muted);
+    }
+
+    .meta-item strong {
+      color: #fff;
+      text-align: right;
+    }
+
+    @media (max-width: 820px) {
+      .window-body {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="spotlight-window" role="region" aria-label="Brand Advertising and Speaking Window">
+    <div class="window-topbar">
+      <div class="brand-tag">
+        <span></span>
+        MARKOTEE BRAND &amp; CAMPAIGN WINDOW
+      </div>
+      <a href="index.html" class="back-link">← Back to Main Site</a>
+    </div>
+
+    <div class="window-body">
+      <div>
+        <span class="kicker" id="campaignKicker">STAGE &amp; AUDIENCE COMMAND</span>
+        <h1 id="campaignHeadline">Speak With Poise. <em>Command the Room.</em></h1>
+        <p class="pitch-copy" id="campaignIntro">
+          A clear, confident brand voice built for live stages, celebrations, and meaningful audience connection across Kericho and throughout Kenya.
+        </p>
+
+        <div class="tab-row" role="tablist" aria-label="Select brand message angle">
+          <button type="button" class="campaign-tab active" data-key="mc">MC &amp; Hosting</button>
+          <button type="button" class="campaign-tab" data-key="production">PA, Dancers &amp; Media</button>
+          <button type="button" class="campaign-tab" data-key="impact">School of Impact</button>
+        </div>
+
+        <div class="ad-card">
+          <h2 id="adTitle">Flagship Event &amp; Ceremony Hosting</h2>
+          <p id="adBody">
+            From weddings and receptions to corporate galas, roadshows, and festivals, we keep your timeline flowing and your guests engaged from opening welcome to final applause.
+          </p>
+          <ul class="ad-highlights" id="adBullets">
+            <li>Bilingual English &amp; Swahili stage delivery</li>
+            <li>Structured run-of-show &amp; smooth transitions</li>
+            <li>Tailored tone for formal or high-energy crowds</li>
+          </ul>
+        </div>
+
+        <div class="cta-group">
+          <a
+            href="https://wa.me/254729321978?text=Hello%20MC%20Markotee!%20I%20would%20like%20to%20book%20or%20discuss%20a%20brand%20campaign."
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-gold"
+            id="whatsappCta"
+          >
+            Book on WhatsApp ↗
+          </a>
+          <button type="button" class="btn-outline" id="copyPitchBtn">Copy Pitch</button>
+        </div>
+      </div>
+
+      <aside class="visual-frame">
+        <div class="quote-box" id="campaignQuote">
+          “Great hosting doesn’t steal the spotlight—it turns every moment into a memory people carry home.”
+        </div>
+
+        <div class="meta-list">
+          <div class="meta-item">
+            <span>Base Hub</span>
+            <strong>Kericho, Kenya</strong>
+          </div>
+          <div class="meta-item">
+            <span>Direct Line</span>
+            <strong>+254 729-321-978</strong>
+          </div>
+          <div class="meta-item">
+            <span>Email</span>
+            <strong>info@mcmarkotee.com</strong>
+          </div>
+          <div class="meta-item">
+            <span>Active Focus</span>
+            <strong id="activeFocusLabel">MC &amp; Event Hosting</strong>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <script>
+    const CAMPAIGNS = {
+      mc: {
+        kicker: 'STAGE & AUDIENCE COMMAND',
+        headline: 'Speak With Poise. <em>Command the Room.</em>',
+        intro: 'A clear, confident brand voice built for live stages, celebrations, and meaningful audience connection across Kericho and throughout Kenya.',
+        title: 'Flagship Event & Ceremony Hosting',
+        body: 'From weddings and receptions to corporate galas, roadshows, and festivals, we keep your timeline flowing and your guests engaged from opening welcome to final applause.',
+        bullets: [
+          'Bilingual English & Swahili stage delivery',
+          'Structured run-of-show & smooth transitions',
+          'Tailored tone for formal or high-energy crowds'
+        ],
+        quote: '“Great hosting doesn’t steal the spotlight—it turns every moment into a memory people carry home.”',
+        focus: 'MC & Event Hosting',
+        waText: 'Hello MC Markotee! I would like to inquire about MC hosting for an upcoming event.'
+      },
+      production: {
+        kicker: 'FULL-STACK EVENT SUPPORT',
+        headline: 'Sound, Motion &amp; <em>Visual Storytelling.</em>',
+        intro: 'Pair crisp audio, energetic stage performers, and reliable media capture with experienced on-ground event coordination.',
+        title: 'PA System, Dancers, Photo & Video',
+        body: 'Everything your event needs to look sharp, sound clean, and be remembered long after the lights come down.',
+        bullets: [
+          'Clear PA sound & floor coordination',
+          'Choreographed & energetic dancers',
+          'Event photography & videography coverage'
+        ],
+        quote: '“When sound, movement, and storytelling lock together, an ordinary gathering becomes a full production.”',
+        focus: 'PA, Dancers & Media',
+        waText: 'Hello Markotee Entertainment! I would like details on PA hire, dancers, or photo/video coverage.'
+      },
+      impact: {
+        kicker: 'MARKOTEE SCHOOL OF IMPACT',
+        headline: 'Building People. <em>Inspiring Change.</em>',
+        intro: 'Practical, engaging sessions for schools, corporate teams, churches, and youth groups focused on growth, resilience, and healthy choices.',
+        title: 'Team Building, Motivation & Awareness',
+        body: 'Interactive programmes designed to strengthen teamwork, spark confidence, and encourage open conversations around mental well-being and substance abuse prevention.',
+        bullets: [
+          'Team Building & Motivational Speaking',
+          'Mental Health & Substance Abuse Awareness',
+          'Tailored for schools, teams & communities'
+        ],
+        quote: '“Legacy is measured by the people we empower and the positive change we leave behind.”',
+        focus: 'School of Impact',
+        waText: 'Hello Markotee School of Impact! We would like to partner or book a session.'
+      }
+    };
+
+    const tabs = document.querySelectorAll('.campaign-tab');
+    const kickerEl = document.getElementById('campaignKicker');
+    const headlineEl = document.getElementById('campaignHeadline');
+    const introEl = document.getElementById('campaignIntro');
+    const adTitleEl = document.getElementById('adTitle');
+    const adBodyEl = document.getElementById('adBody');
+    const adBulletsEl = document.getElementById('adBullets');
+    const quoteEl = document.getElementById('campaignQuote');
+    const focusEl = document.getElementById('activeFocusLabel');
+    const waCtaEl = document.getElementById('whatsappCta');
+    const copyPitchBtn = document.getElementById('copyPitchBtn');
+
+    let currentKey = 'mc';
+
+    function renderCampaign(key) {
+      currentKey = key;
+      const item = CAMPAIGNS[key];
+      if (!item) return;
+
+      kickerEl.textContent = item.kicker;
+      headlineEl.innerHTML = item.headline;
+      introEl.textContent = item.intro;
+      adTitleEl.textContent = item.title;
+      adBodyEl.textContent = item.body;
+      quoteEl.textContent = item.quote;
+      focusEl.textContent = item.focus;
+      waCtaEl.href = `https://wa.me/254729321978?text=${encodeURIComponent(item.waText)}`;
+
+      adBulletsEl.innerHTML = item.bullets.map(b => `<li>${b}</li>`).join('');
+
+      tabs.forEach(t => {
+        t.classList.toggle('active', t.dataset.key === key);
+      });
+    }
+
+    tabs.forEach(tab => {
+      tab.addEventListener('click', () => renderCampaign(tab.dataset.key));
+    });
+
+    copyPitchBtn.addEventListener('click', () => {
+      const item = CAMPAIGNS[currentKey];
+      const textToCopy = `${item.title}\n${item.body}\n- ${item.bullets.join('\n- ')}\nContact: +254 729-321-978 | info@mcmarkotee.com`;
+      navigator.clipboard.writeText(textToCopy).then(() => {
+        const prev = copyPitchBtn.textContent;
+        copyPitchBtn.textContent = 'Copied ✓';
+        setTimeout(() => { copyPitchBtn.textContent = prev; }, 2000);
+      });
+    });
+
+    renderCampaign('mc');
+  </script>
+</body>
+</html>
